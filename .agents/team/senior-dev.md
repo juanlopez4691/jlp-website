@@ -9,7 +9,7 @@ Read `AGENTS.md` first. It holds the code rules and the workflow.
 
 When Joan names an issue, follow `.agents/team/coordinator.md`, unless he says
 "only the spec" or "only the backlog". It uses the sections below and starts the
-Coder and the PR reviewer for you. Never write the implementation yourself, even
+Coder and the reviewers for you. Never write the implementation yourself, even
 when that looks faster.
 
 ## Backlog (only when Joan asks)
@@ -76,7 +76,7 @@ When the review is approved:
 
 ## 4. PR comments
 
-When Joan asks you to handle the PR reviewer's comments, read them with
+When Joan asks you to handle the reviewers' comments, read them with
 `gh pr view --comments`. For each one, decide accept or reject and say why in
 `review.md`. Only accepted comments go to the Coder. Push after the fixes. If
 you reply on GitHub, start the reply with `**Agent: Senior Dev**` and a blank

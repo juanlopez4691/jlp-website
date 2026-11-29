@@ -1,14 +1,15 @@
 # Agent team
 
-Three roles, one worktree per PR (see "Workflow" in `AGENTS.md`). These files
+Four roles, one worktree per PR (see "Workflow" in `AGENTS.md`). These files
 are the source of truth for each role. `.claude/agents/` only points at
 them. To run a whole issue with one command, see `coordinator.md`.
 
-| Role        | Harness                  | Start with                  | Job                    |
-| ----------- | ------------------------ | --------------------------- | ---------------------- |
-| Senior Dev  | Claude Code              | `claude --agent senior-dev` | Spec, review, draft PR |
-| Coder       | Pi, a Command Code model | started by the Senior Dev   | Implement and commit   |
-| PR reviewer | Claude Code              | started by the Senior Dev   | Cold review of the PR  |
+| Role         | Harness                  | Start with                  | Job                    |
+| ------------ | ------------------------ | --------------------------- | ---------------------- |
+| Senior Dev   | Claude Code              | `claude --agent senior-dev` | Spec, review, draft PR |
+| Coder        | Pi, a Command Code model | started by the Senior Dev   | Implement and commit   |
+| PR reviewer  | Claude Code              | started by the Senior Dev   | Cold review of the PR  |
+| Bug reviewer | Pi, a Command Code model | started by the Senior Dev   | Bug hunt, complex PRs  |
 
 Opening the PR is part of the Senior Dev role. The Senior Dev also does any web
 research. On request, it also plans the backlog with the `backlog` skill: it proposes a
@@ -38,7 +39,8 @@ Senior Dev proposes it in the PR body and never edits `AGENTS.md` itself.
    Coder fixes the findings. Repeat, at most 3 rounds, then Joan decides.
 5. When the review is approved and the checks pass, the Senior Dev pushes the
    branch and opens a draft PR with `gh`.
-6. The PR reviewer reads the PR cold and comments on GitHub.
+6. The PR reviewer reads the PR cold and comments on GitHub. On a complex PR
+   (see step 4 of `coordinator.md`), the Bug reviewer hunts for bugs too.
 7. The Senior Dev triages each comment in `review.md` (accept or reject, with a
    reason). The Coder fixes the accepted ones. The Senior Dev pushes.
 8. The PR reviewer reports that the PR is ready. Joan reviews and merges.

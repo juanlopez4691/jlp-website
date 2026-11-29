@@ -135,16 +135,14 @@ on pushes to `main`, and the Bun version lives in `packageManager` in
   inside `@media (prefers-reduced-motion: no-preference)`, so users who prefer
   reduced motion get none. No client router (`ClientRouter` is JavaScript).
 - **Breakpoints are the defaults, and four are used**: base, `md` (768), `lg`
-  (1024) and `xl` (1280). Do not use `sm` or `2xl`, with two exceptions, on
-  purpose: from `sm` (640) the hero buttons sit in a row and the hero claim
-  grows from 56px to 72px. The second is the phone sliders: their columns in
-  view may break at `min-[620px]` (services) and `min-[680px]` (the others),
-  always under `slider:`. Between 768 and 1023px
-  the tablet layout applies. The header links show from `lg`, not from the `xl`
-  of its Penpot variant, and the hero image from `lg`, where it shrinks and the
-  text keeps its width. The quote block grows from `lg`: its marks are 224px
-  wide (192 on tablet, 288 on desktop) and its text column 768px (640 on
-  tablet, 896 on desktop). There is no fluid scaling and no `clamp()`.
+  (1024) and `xl` (1280); between 768 and 1023px the tablet layout applies.
+  `sm` and `2xl` are not used, with two exceptions: from `sm` (640) the hero
+  buttons sit in a row and the hero claim grows from 56px to 72px, and the
+  phone sliders may break at `min-[620px]` (services) or `min-[680px]` (the
+  others), always under `slider:`. On purpose, unlike Penpot: the header links
+  show from `lg`, not `xl`; the hero image shows from `lg`, where it shrinks
+  and the text keeps its width; and the quote block grows from `lg`. There is
+  no fluid scaling and no `clamp()`.
 - **Layout.** Blocks are full width. The inner container is
   `max-w-6xl mx-auto` (1152px), with `px-8` below `xl` and `xl:px-0` from `xl`.
   At 1280 the container is exactly 1152 wide, and the margin is the space

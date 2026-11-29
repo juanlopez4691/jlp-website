@@ -21,11 +21,11 @@
     "prepare": "husky"
   },
   "lint-staged": {
-    "*.{ts,astro}": [
+    "*.{ts,astro,css}": [
       "eslint --fix",
       "prettier --write"
     ],
-    "*.{tsx,js,mjs,cjs,json,md,css,yaml,yml}": "prettier --write"
+    "*.{tsx,js,mjs,cjs,json,md,yaml,yml}": "prettier --write"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.4.10",

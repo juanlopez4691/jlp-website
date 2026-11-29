@@ -101,25 +101,33 @@ service name from `compose.yaml`, and the command goes after it.
 docker compose exec app bun run lint
 ```
 
-| Script         | Run it                | What it does                                    |
-| -------------- | --------------------- | ----------------------------------------------- |
-| `dev`          | Starts by itself      | The dev server. The container runs it on start  |
-| `build`        | In the container      | Run the tests, then build the site into `dist/` |
-| `lint`         | In the container      | Run ESLint                                      |
-| `format`       | In the container      | Format the code with Prettier                   |
-| `format:check` | In the container      | Check the formatting without changing files     |
-| `check`        | In the container      | Type-check the `.astro` and TypeScript files    |
-| `test`         | In the container      | Run the tests with `bun test`                   |
-| `astro`        | In the container      | The Astro CLI, for example `bun run astro add`  |
-| `preview`      | On your machine       | Build, then serve `dist/` with Wrangler         |
-| `deploy`       | On your machine       | Build and deploy to Cloudflare                  |
-| `prepare`      | Runs on `bun install` | Sets up the git hooks. You never run it by hand |
+| Script         | Run it                | What it does                                       |
+| -------------- | --------------------- | -------------------------------------------------- |
+| `dev`          | Starts by itself      | The dev server. The container runs it on start     |
+| `build`        | In the container      | Run the tests, then build the site into `dist/`    |
+| `lint`         | In the container      | Run ESLint                                         |
+| `format`       | In the container      | Format the code with Prettier                      |
+| `format:check` | In the container      | Check the formatting without changing files        |
+| `check`        | In the container      | Type-check the `.astro` and TypeScript files       |
+| `test`         | In the container      | Run the tests with `bun test`                      |
+| `astro`        | In the container      | The Astro CLI, for example `bun run astro add`     |
+| `screenshots`  | In the container      | Shoot the Home blocks next to their Penpot exports |
+| `preview`      | On your machine       | Build, then serve `dist/` with Wrangler            |
+| `deploy`       | On your machine       | Build and deploy to Cloudflare                     |
+| `prepare`      | Runs on `bun install` | Sets up the git hooks. You never run it by hand    |
 
 `preview` and `deploy` start Wrangler. `deploy` needs your Cloudflare login, and
 the container only publishes the dev server's port, so run both with Bun on your
 machine (see Option B). Run `bun install` there first. Wrangler does not work in
 the container either: `node` there is a symlink to Bun, and under Bun it answers
 503 to every request.
+
+`screenshots` writes `screenshots/index.html`: each Home block in English at
+390, 768, 1024 and 1280 wide, next to its Penpot export from the design repo.
+Name blocks to shoot only those, as in
+`docker compose exec app bun run screenshots work how`. It needs the dev server
+running and the design repo at `~/Projects/personal/jlp-website-design`, which
+`compose.yaml` mounts read-only at `/design`.
 
 GitHub Actions runs these checks too: `.github/workflows/ci.yml` runs `lint`,
 `format:check`, `check` and `build` on every pull request to `main` and every

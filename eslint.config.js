@@ -1,3 +1,4 @@
+import css from "@eslint/css"
 import js from "@eslint/js"
 import astro from "eslint-plugin-astro"
 import globals from "globals"
@@ -62,6 +63,76 @@ const copyRule = (section) => {
 }
 
 /**
+ * Class and CSS patterns that break the code rules in AGENTS.md, by name, so a
+ * file can allow one.
+ */
+const forbidden = {
+  "2xl": [/(^|[\s:-])2xl:/, "Breakpoints: 2xl is not used."],
+  sm: [/(^|[\s:-])sm:/, "Breakpoints: sm is only for the hero."],
+  clamp: [/clamp\(/i, "Breakpoints: no fluid scaling, so no clamp()."],
+  shadow: [
+    /(^|[\s:!-])(shadow|ring)(-|!)|[:-](shadow|ring)(\s|$)/,
+    "Colors and fonts: the only shadow is the pinned header's, and focus is an outline, not a ring.",
+  ],
+  gradient: [
+    /(^|[\s:!-])bg-(linear|radial|conic)(-|!|\s|$)|gradient\(/i,
+    "Colors and fonts: no gradients.",
+  ],
+  animate: [
+    /scroll-(driven|triggered):\S*(animate-|\[animation:)/,
+    "Scroll animations: use scroll-linked or reveal, never animate-* or the animation shorthand.",
+  ],
+}
+
+/**
+ * Reports the patterns in `forbidden` in strings, `@apply` and CSS
+ * declarations, and the attributes the CSP blocks. Its option lists the names
+ * a file may use.
+ */
+const codeRules = {
+  meta: {
+    type: "problem",
+    schema: [{ type: "array", items: { enum: Object.keys(forbidden) } }],
+  },
+  create(context) {
+    const allowed = context.options[0] ?? []
+    const check = (node, text) => {
+      for (const [name, [pattern, message]] of Object.entries(forbidden)) {
+        if (!allowed.includes(name) && pattern.test(text)) {
+          context.report({ node, message: `${message} See AGENTS.md.` })
+        }
+      }
+    }
+    const text = (node) => context.sourceCode.getText(node)
+
+    return {
+      Literal: (node) =>
+        typeof node.value === "string" && check(node, node.value),
+      TemplateElement: (node) => check(node, node.value.raw),
+      // The property is read as a class, box-shadow as shadow-, because its
+      // colon would make --breakpoint-sm read as the sm variant.
+      Declaration: (node) => {
+        check(node, `${node.property}-`)
+        check(node, text(node.value))
+      },
+      "Atrule[name='apply']": (node) =>
+        node.prelude && check(node, text(node.prelude)),
+      JSXAttribute: (node) => {
+        const name = text(node.name)
+        if (name === "style" || name === "is:inline") {
+          context.report({
+            node,
+            message: `CSP: ${name} puts inline code in the page, which the policy blocks. See AGENTS.md.`,
+          })
+        }
+      },
+    }
+  },
+}
+
+const local = { rules: { "code-rules": codeRules } }
+
+/**
  * Escapes a path for the `files` globs, so the brackets of `[lang]` are
  * literal and do not become a character class.
  *
@@ -88,4 +159,22 @@ export default defineConfig([
     files: [globPath(path)],
     rules: copyRule(section),
   })),
+  {
+    files: ["src/**/*.{ts,astro}"],
+    ignores: ["src/i18n/**"],
+    plugins: { local },
+    rules: { "local/code-rules": "error" },
+  },
+  {
+    files: ["src/components/blocks/HeroBlock.astro"],
+    rules: { "local/code-rules": ["error", ["sm"]] },
+  },
+  {
+    files: ["src/**/*.css"],
+    plugins: { css, local },
+    language: "css/css",
+    // Without it, Tailwind's at-rules and variants are parsing errors.
+    languageOptions: { tolerant: true },
+    rules: { "local/code-rules": "error" },
+  },
 ])

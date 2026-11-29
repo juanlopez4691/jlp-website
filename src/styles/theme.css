@@ -69,6 +69,7 @@
 @keyframes header-border {
   to {
     border-color: var(--color-ink);
+    /* eslint-disable-next-line local/code-rules -- the pinned header's shadow, the only one */
     box-shadow:
       0 4px 6px -1px color-mix(in srgb, var(--color-ink) 15%, transparent),
       0 2px 4px -2px color-mix(in srgb, var(--color-ink) 15%, transparent);

@@ -178,6 +178,7 @@
     scrollbar-color: var(--color-teal) transparent;
   }
   & :is(pre, .table-scroll)::after {
+    /* eslint-disable-next-line local/code-rules -- the scroll fade, the one gradient AGENTS.md allows */
     @apply sticky right-0 shrink-0 bg-linear-to-r from-transparent opacity-0;
     content: "";
     animation-name: article-fade;

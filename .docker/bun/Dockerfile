@@ -2,6 +2,6 @@
 FROM oven/bun:1.4.4
 
 # We extend the oven/bun image to add git, so git commands work inside the
-# container.
-RUN apt-get update && apt-get install -y --no-install-recommends git \
+# container, and headless Chromium, for `bun run screenshots`.
+RUN apt-get update && apt-get install -y --no-install-recommends git chromium-headless-shell \
     && rm -rf /var/lib/apt/lists/*

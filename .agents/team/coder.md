@@ -25,7 +25,9 @@ checks.
    as asked. Do not change anything else.
 2. If you disagree with a finding, say so in `handoff.md` and leave the code as
    it is.
-3. Run the checks again, commit, and update `handoff.md` with a round section.
+3. A finding can ask for an `AGENTS.md` change. Make it exactly as written and
+   commit it on its own, as `ai:`.
+4. Run the checks again, commit, and update `handoff.md` with a round section.
 
 ## Never
 

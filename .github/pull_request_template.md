@@ -15,4 +15,5 @@ with Penpot.>
 
 ## Proposed rule changes
 
-<Anything that should go into AGENTS.md or the design repo. "None" if nothing.>
+<The AGENTS.md changes in this PR, and what the design repo needs. "None" if
+nothing.>

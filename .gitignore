@@ -114,3 +114,6 @@ $RECYCLE.BIN/
 # Downloads
 public/downloads/*
 
+# bun run screenshots
+/screenshots/
+

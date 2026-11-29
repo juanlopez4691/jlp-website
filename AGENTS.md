@@ -14,7 +14,7 @@ The design is the source of truth. Do not invent layout, sizes or copy.
 
 - Design repo: `~/Projects/personal/jlp-website-design`. Use this path, not a
   relative one, because worktrees can live elsewhere (Orca puts them in
-  `~/orca/workspaces/`). Read `README.md`, `tokens.json` and
+  `~/orca/workspaces/`). Read `README.md`, `tokens.json`, `text-styles.md` and
   `components/<Name>/README.md` before building a component.
 - Penpot file: pages `00 Foundations`, `01 v1. Components`, `02 v1. Home`,
   `03 Content`, `04 v2. Components` and `05 v2. Home`. V2 is the design to

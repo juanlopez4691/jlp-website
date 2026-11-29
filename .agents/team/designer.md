@@ -49,9 +49,10 @@ Joan asks for a design change, in a session started with
 4. **Check.** `penpot.currentFile.validate()` returns no errors. Export the
    changed boards and compare them with what Joan asked for.
 5. **Update the design repo** in its own worktree (below): the component
-   `README.md` files, `tokens.json` and `penpot-tokens.json` when a token
-   changes, and the `xl`, `lg`, `md` and `base` PNG exports of each changed
-   block, at 1280, 1024, 768 and 390 wide.
+   `README.md` files, `text-styles.md` when a text style changes, `tokens.json`
+   when a token changes (run `scripts/export-tokens.js`, never edit it by hand),
+   and the `xl`, `lg`, `md` and `base` PNG exports of each changed block, at
+   1280, 1024, 768 and 390 wide.
 6. **Open a draft PR** in the design repo. The body says what changed in
    Penpot, the version label to restore, what changed in the repo, and the open
    questions. Report its URL.

@@ -24,7 +24,7 @@ For a GitHub issue, read it with `gh issue view <n>` and check its labels
 Joan before you write anything.
 
 1. Read the design repo at `~/Projects/personal/jlp-website-design`
-   (`README.md`, `tokens.json`, `components/<Name>/README.md`). For what
+   (`README.md`, `tokens.json`, `text-styles.md`, `components/<Name>/README.md`). For what
    Penpot says (`05 v2. Home` and the V2 components), ask the Designer: start
    it with the Agent tool (`subagent_type: designer`, `model: sonnet`,
    `effort: medium`) and a lookup question. Do not read Penpot yourself.

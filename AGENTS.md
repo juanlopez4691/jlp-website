@@ -71,7 +71,11 @@ docker compose exec app bun run build
 Without Docker: `bun install`, `bun run dev` (<http://localhost:4321>).
 
 Run `lint`, `format:check`, `check` (the Astro type check), `test` and `build`
-before reporting work as done. `build` runs the tests first and stops if one
+before reporting work as done. `lint` also checks the CSS and enforces some of
+the code rules below with `local/code-rules` in `eslint.config.js`: the
+breakpoints, `clamp()`, shadows and rings, gradients, `animate-*` on scroll
+animations, and the `style` and `is:inline` attributes the CSP blocks. An
+allowed exception has an `eslint-disable-next-line` comment that says why. `build` runs the tests first and stops if one
 fails, so `preview`, `deploy` and CI run them too. A test is a `*.test.ts` file
 next to the module it tests and uses `bun:test`, typed by `@types/bun`.
 Those types apply to the whole project (`types` in `tsconfig.json`), so `check`

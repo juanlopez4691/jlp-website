@@ -192,33 +192,21 @@ on pushes to `main`, and the Bun version lives in `packageManager` in
   report to `/cdn-cgi/rum`.
 - **Long-form pages** (legal pages, later the blog) are the one exception to
   copy living in `src/i18n/`: each is a Markdown file in
-  `src/content/pages/<lang>/<slug>.md`, with `title` and `updated` in the
-  frontmatter (and `noindex: true` to keep a page out of search engines after
-  launch, as the `content-test` reference pages do), and `src/pages/[lang]/[slug].astro`
-  renders it inside `Content`.
-  Pages that translate each other share a `translationKey` in the frontmatter,
-  which gives them their `alternate` links and the target of the language
-  switcher.
-  The h1 and the "last updated" line come from the frontmatter, so the body
-  has no h1. It starts at the first h2, or at an intro paragraph above it.
+  `src/content/pages/<lang>/<slug>.md`, rendered inside `Content` by
+  `src/pages/[lang]/[slug].astro`. The frontmatter has `title` and `updated`,
+  a `translationKey` shared by pages that translate each other (their
+  `alternate` links and the language switcher's target), and `noindex: true`
+  to keep a page out of search engines after launch, as the `content-test`
+  pages do. The h1 and the "last updated" line come from the frontmatter, so
+  the body starts at the first h2, or at an intro paragraph above it.
   What Markdown cannot write (definition lists, table and figure captions, a
-  blockquote attribution) is raw HTML in the file.
-  Three plugins handle Markdown, and none sees raw HTML.
-  `src/libs/markdownScrollable.ts` wraps tables in `.table-scroll`, adds
-  `tabindex` to tables and code blocks, and moves column alignment to classes,
-  so a raw table needs its own wrapper and a raw `pre` its own `tabindex`.
-  `src/libs/markdownLanguage.ts` gives external Markdown links a new tab and the
-  `navigation.newTab` hint, and translates the footnote labels, so a raw external
-  link needs its own `target`, `rel` and hint.
-  `src/libs/markdownHeadingIds.ts` gives each heading an accent-free id, in the
-  style of a WordPress slug, so a raw heading needs its own unique id. Its test
-  runs with `bun run test` and on every build.
-  `article.css` draws the icon of the `IconExternalLink` atom on any link with
-  `target="_blank"`. Syntax
-  highlighting stays off for the CSP. The page copy is `contentPage`, because
-  the title comes from the frontmatter. Astro
-  caches rendered content: after changing a plugin, delete
-  `.astro/data-store.json` and `node_modules/.astro/data-store.json`.
+  blockquote attribution) is raw HTML, and the Markdown plugins in `src/libs/`
+  do not see it: a raw table needs its own `.table-scroll` wrapper, a raw `pre`
+  its own `tabindex`, a raw external link its own `target`, `rel` and
+  `navigation.newTab` hint, and a raw heading its own unique id. Syntax
+  highlighting stays off for the CSP. Astro caches rendered content: after
+  changing a plugin, delete `.astro/data-store.json` and
+  `node_modules/.astro/data-store.json`.
 - **Languages.** Spanish (default) and English, at `/es` and `/en`, with
   Astro's i18n routing. `/` and the 404 page's own paths (`/404`, `/es/404`,
   `/en/404`) run the Worker (`src/worker.ts`), set in `run_worker_first`. `/`

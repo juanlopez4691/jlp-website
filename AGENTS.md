@@ -108,13 +108,9 @@ on pushes to `main`, and the Bun version lives in `packageManager` in
   A slider is a scroll container, which `view()` would follow, so below `md`
   it reveals once, on its wrapper, and its items use
   `md:motion-safe:scroll-triggered:reveal`.
-  The process steps are played by a `<script>` in `HowBlock.astro` (Web
-  Animations API), not by CSS: each number rises out of its rule with its
-  step's reveal, then in order each step draws its arrow and lifts once it is
-  in view; a step above the viewport is shown at rest. `relay` on each `<li>`
-  only hides the arrow until the script draws it. Once a step has played,
-  hovering it replays it (the number dips into the rule) and leaving eases the
-  lift back.
+  The process steps are played by the `<script>` in `HowBlock.astro` (Web
+  Animations API), not by CSS. `relay` on each `<li>` only hides the arrow
+  until the script draws it.
   Chrome triggers only the first of an element's animations, so give each
   triggered animation its own element or pseudo-element.
 - **Hero claim.** The hero `h1` cycles through the sentences of its content

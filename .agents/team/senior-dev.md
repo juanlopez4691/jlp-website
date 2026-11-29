@@ -31,7 +31,7 @@ Joan before you write anything.
 2. Read the existing components, `src/i18n/` and `src/styles/theme.css`. Reuse
    atoms and molecules before specifying anything new. Take the block's
    position on Home from the page order in `05 v2. Home` (also in
-   `figma-build-guide.md`), and name the block it follows in the spec.
+   `home-layout.md`), and name the block it follows in the spec.
 3. Write `.agents/work/spec.md` from `.agents/templates/spec.md`.
 4. Never invent layout, sizes or copy. If the design does not say, put it under
    "Open questions". If a question blocks the work, stop and ask Joan.

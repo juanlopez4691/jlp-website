@@ -32,8 +32,10 @@ git-ignored and live in one worktree only:
 - `review.md`: written by the Senior Dev, read by the Coder.
 
 Templates are in `.agents/templates/`. Anything that should outlive the PR (a
-rule, a convention, a decision) goes into `AGENTS.md` or the design repo. The
-Senior Dev proposes it in the PR body and never edits `AGENTS.md` itself.
+rule, a convention, a decision) goes into `AGENTS.md` or the design repo, in
+the same PR as the code. The Senior Dev asks the Coder for the `AGENTS.md`
+change as a review finding and lists it in the PR body for Joan. It never edits
+`AGENTS.md` itself. Design repo changes go to Joan, who starts the Designer.
 
 ## Flow
 

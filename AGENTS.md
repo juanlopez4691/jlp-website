@@ -66,7 +66,12 @@ docker compose exec app bun run format:check
 docker compose exec app bun run check
 docker compose exec app bun run test
 docker compose exec app bun run build
+docker compose exec app bun run screenshots
 ```
+
+`screenshots` shoots the Home blocks next to their Penpot exports, into
+`screenshots/index.html` (see `README.md`). It is not a check: run it to
+compare a block with the design.
 
 Without Docker: `bun install`, `bun run dev` (<http://localhost:4321>).
 

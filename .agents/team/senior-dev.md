@@ -53,6 +53,11 @@ Input: `.agents/work/handoff.md` and the branch.
    - Security: nothing that breaks the CSP (no inline `<style>` or `<script>`,
      no external hosts), no unescaped HTML (`set:html`) without a reason.
    - Accessibility and clarity of the code.
+   - Design: for each block the PR changes, run
+     `docker compose exec app bun run screenshots <block>` and compare each
+     `screenshots/<Name>/<size>.png` with its `<size>.design.png`. A
+     difference the spec does not explain is a finding. Say in `review.md`
+     which blocks and widths you compared.
 4. Write `.agents/work/review.md` from `.agents/templates/review.md`. Each
    finding says what is wrong, where, and the exact change you want. Mark each
    `must`, `should` or `nit`. Do not fix the code yourself.

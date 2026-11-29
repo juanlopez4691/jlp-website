@@ -23,9 +23,11 @@ For a GitHub issue, read it with `gh issue view <n>` and check its labels
 (`gh issue view <n> --json labels`). If `ai:ready` is missing, stop and ask
 Joan before you write anything.
 
-1. Read the design as `AGENTS.md` says: the design repo at
-   `~/Projects/personal/jlp-website-design` (`README.md`, `tokens.json`,
-   `components/<Name>/README.md`) and the Penpot page `05 v2. Home`.
+1. Read the design repo at `~/Projects/personal/jlp-website-design`
+   (`README.md`, `tokens.json`, `components/<Name>/README.md`). For what
+   Penpot says (`05 v2. Home` and the V2 components), ask the Designer: start
+   it with the Agent tool (`subagent_type: designer`, `model: sonnet`,
+   `effort: medium`) and a lookup question. Do not read Penpot yourself.
 2. Read the existing components, `src/i18n/` and `src/styles/theme.css`. Reuse
    atoms and molecules before specifying anything new. Take the block's
    position on Home from the page order in `05 v2. Home` (also in

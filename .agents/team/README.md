@@ -1,6 +1,6 @@
 # Agent team
 
-Four roles, one worktree per PR (see "Workflow" in `AGENTS.md`). These files
+Five roles, one worktree per PR (see "Workflow" in `AGENTS.md`). These files
 are the source of truth for each role. `.claude/agents/` only points at
 them. To run a whole issue with one command, see `coordinator.md`.
 
@@ -10,11 +10,17 @@ them. To run a whole issue with one command, see `coordinator.md`.
 | Coder        | Pi, a Command Code model | started by the Senior Dev   | Implement and commit   |
 | PR reviewer  | Claude Code              | started by the Senior Dev   | Cold review of the PR  |
 | Bug reviewer | Pi, a Command Code model | started by the Senior Dev   | Bug hunt, complex PRs  |
+| Designer     | Claude Code              | `claude --agent designer`   | Penpot and design docs |
 
 Opening the PR is part of the Senior Dev role. The Senior Dev also does any web
 research. On request, it also plans the backlog with the `backlog` skill: it proposes a
 list of GitHub issues and creates them only after Joan approves the list. Neither
 has a separate agent.
+
+The Designer is the only role that changes the Penpot file. Joan starts it for a
+design change, which it makes in Penpot and then in the design repo, through a
+draft PR there. The Senior Dev starts it as a subagent to ask what the design
+says, and then it changes nothing.
 
 ## Work files
 

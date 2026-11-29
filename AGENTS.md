@@ -325,7 +325,7 @@ One feature or fix per worktree, one worktree per pull request.
    Agents post under Joan's `gh` login, so what an agent writes on GitHub must
    be told apart from what Joan writes. Every comment, review and reply starts
    with the line `**Agent: <role>**` and a blank line, where `<role>` is
-   `Senior Dev`, `PR reviewer` or `Coder`. A PR or issue body an agent creates
+   `Senior Dev`, `PR reviewer`, `Bug reviewer` or `Coder`. A PR or issue body an agent creates
    ends with `Agent: <role>` in its attribution line.
 
 ## Docs

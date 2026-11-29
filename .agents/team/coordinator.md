@@ -11,11 +11,13 @@ unless Joan says "only the spec" or "only the backlog".
 
 ## Settings
 
-Change the Coder here, nowhere else.
+Change the agents, models and efforts here, nowhere else. Pass each worker its
+model with `--model` and its effort with `--effort`.
 
 - Coder agent: `pi`
 - Coder model: `commandcode/deepseek/deepseek-v4.1-flash`
 - Reviewer agent: `claude`
+- Reviewer model: `claude-sonnet-5-5`, effort `medium`
 - Review rounds: at most 3
 
 ## Hard rules
@@ -82,7 +84,8 @@ resume after its last line instead of starting again.
       requested", start the next round. After round 3, stop and tell Joan
       what is still open.
 3. **Pull request.** Do "3. Pull request" in `senior-dev.md`.
-4. **PR review.** Create a task and start a worker with the reviewer agent. Its
+4. **PR review.** Create a task and start a worker with the reviewer agent,
+   model and effort. Its
    task spec is: "You are the PR reviewer. Read
    `.agents/team/pr-reviewer.md` and review PR #<number>. Do not read
    `.agents/work/`." End your turn until Orca wakes you, then release it.

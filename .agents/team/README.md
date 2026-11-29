@@ -51,10 +51,10 @@ Senior Dev proposes it in the PR body and never edits `AGENTS.md` itself.
 - Stop and ask Joan when the design or the spec does not answer something.
   Do not guess.
 
-## Coder model
+## Models
 
-The Coder is a Pi worker started by the Senior Dev through Orca. Its agent
-and model are set in the "Settings" list of `coordinator.md`, and nowhere else.
-To change the model, change that line. The model id comes from
+The workers are started by the Senior Dev through Orca. Their agents, models
+and efforts are set in the "Settings" list of `coordinator.md`, and nowhere
+else. To change one, change that line. The model id comes from
 `pi model`. The `commandcode/` ones use the Command Code GOAT subscription,
 set up as a custom provider in the global Pi harness config.

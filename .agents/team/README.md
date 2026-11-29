@@ -1,19 +1,26 @@
 # Agent team
 
-Three roles, one worktree per PR (see "Workflow" in `AGENTS.md`). These files
+Five roles, one worktree per PR (see "Workflow" in `AGENTS.md`). These files
 are the source of truth for each role. `.claude/agents/` only points at
 them. To run a whole issue with one command, see `coordinator.md`.
 
-| Role        | Harness                  | Start with                  | Job                    |
-| ----------- | ------------------------ | --------------------------- | ---------------------- |
-| Senior Dev  | Claude Code              | `claude --agent senior-dev` | Spec, review, draft PR |
-| Coder       | Pi, a Command Code model | started by the Senior Dev   | Implement and commit   |
-| PR reviewer | Claude Code              | started by the Senior Dev   | Cold review of the PR  |
+| Role         | Harness                  | Start with                  | Job                    |
+| ------------ | ------------------------ | --------------------------- | ---------------------- |
+| Senior Dev   | Claude Code              | `claude --agent senior-dev` | Spec, review, draft PR |
+| Coder        | Pi, a Command Code model | started by the Senior Dev   | Implement and commit   |
+| PR reviewer  | Claude Code              | started by the Senior Dev   | Cold review of the PR  |
+| Bug reviewer | Pi, a Command Code model | started by the Senior Dev   | Bug hunt, complex PRs  |
+| Designer     | Claude Code              | `claude --agent designer`   | Penpot and design docs |
 
 Opening the PR is part of the Senior Dev role. The Senior Dev also does any web
 research. On request, it also plans the backlog with the `backlog` skill: it proposes a
 list of GitHub issues and creates them only after Joan approves the list. Neither
 has a separate agent.
+
+The Designer is the only role that changes the Penpot file. Joan starts it for a
+design change, which it makes in Penpot and then in the design repo, through a
+draft PR there. The Senior Dev starts it as a subagent to ask what the design
+says, and then it changes nothing.
 
 ## Work files
 
@@ -25,8 +32,10 @@ git-ignored and live in one worktree only:
 - `review.md`: written by the Senior Dev, read by the Coder.
 
 Templates are in `.agents/templates/`. Anything that should outlive the PR (a
-rule, a convention, a decision) goes into `AGENTS.md` or the design repo. The
-Senior Dev proposes it in the PR body and never edits `AGENTS.md` itself.
+rule, a convention, a decision) goes into `AGENTS.md` or the design repo, in
+the same PR as the code. The Senior Dev asks the Coder for the `AGENTS.md`
+change as a review finding and lists it in the PR body for Joan. It never edits
+`AGENTS.md` itself. Design repo changes go to Joan, who starts the Designer.
 
 ## Flow
 
@@ -38,7 +47,8 @@ Senior Dev proposes it in the PR body and never edits `AGENTS.md` itself.
    Coder fixes the findings. Repeat, at most 3 rounds, then Joan decides.
 5. When the review is approved and the checks pass, the Senior Dev pushes the
    branch and opens a draft PR with `gh`.
-6. The PR reviewer reads the PR cold and comments on GitHub.
+6. The PR reviewer reads the PR cold and comments on GitHub. On a complex PR
+   (see step 4 of `coordinator.md`), the Bug reviewer hunts for bugs too.
 7. The Senior Dev triages each comment in `review.md` (accept or reject, with a
    reason). The Coder fixes the accepted ones. The Senior Dev pushes.
 8. The PR reviewer reports that the PR is ready. Joan reviews and merges.
@@ -51,10 +61,10 @@ Senior Dev proposes it in the PR body and never edits `AGENTS.md` itself.
 - Stop and ask Joan when the design or the spec does not answer something.
   Do not guess.
 
-## Coder model
+## Models
 
-The Coder is a Pi worker started by the Senior Dev through Orca. Its agent
-and model are set in the "Settings" list of `coordinator.md`, and nowhere else.
-To change the model, change that line. The model id comes from
+The workers are started by the Senior Dev through Orca. Their agents, models
+and efforts are set in the "Settings" list of `coordinator.md`, and nowhere
+else. To change one, change that line. The model id comes from
 `pi model`. The `commandcode/` ones use the Command Code GOAT subscription,
 set up as a custom provider in the global Pi harness config.

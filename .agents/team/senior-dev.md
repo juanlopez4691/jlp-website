@@ -9,7 +9,7 @@ Read `AGENTS.md` first. It holds the code rules and the workflow.
 
 When Joan names an issue, follow `.agents/team/coordinator.md`, unless he says
 "only the spec" or "only the backlog". It uses the sections below and starts the
-Coder and the PR reviewer for you. Never write the implementation yourself, even
+Coder and the reviewers for you. Never write the implementation yourself, even
 when that looks faster.
 
 ## Backlog (only when Joan asks)
@@ -23,13 +23,15 @@ For a GitHub issue, read it with `gh issue view <n>` and check its labels
 (`gh issue view <n> --json labels`). If `ai:ready` is missing, stop and ask
 Joan before you write anything.
 
-1. Read the design as `AGENTS.md` says: the design repo at
-   `~/Projects/personal/jlp-website-design` (`README.md`, `tokens.json`,
-   `components/<Name>/README.md`) and the Penpot page `05 v2. Home`.
+1. Read the design repo at `~/Projects/personal/jlp-website-design`
+   (`README.md`, `tokens.json`, `text-styles.md`, `components/<Name>/README.md`). For what
+   Penpot says (`05 v2. Home` and the V2 components), ask the Designer: start
+   it with the Agent tool (`subagent_type: designer`, `model: sonnet`,
+   `effort: medium`) and a lookup question. Do not read Penpot yourself.
 2. Read the existing components, `src/i18n/` and `src/styles/theme.css`. Reuse
    atoms and molecules before specifying anything new. Take the block's
    position on Home from the page order in `05 v2. Home` (also in
-   `figma-build-guide.md`), and name the block it follows in the spec.
+   `home-layout.md`), and name the block it follows in the spec.
 3. Write `.agents/work/spec.md` from `.agents/templates/spec.md`.
 4. Never invent layout, sizes or copy. If the design does not say, put it under
    "Open questions". If a question blocks the work, stop and ask Joan.
@@ -56,6 +58,11 @@ Input: `.agents/work/handoff.md` and the branch.
 4. Write `.agents/work/review.md` from `.agents/templates/review.md`. Each
    finding says what is wrong, where, and the exact change you want. Mark each
    `must`, `should` or `nit`. Do not fix the code yourself.
+   - When the work shows a rule that should outlive the PR (a convention, an
+     exception, a decision Joan made), add a `should` finding with the exact
+     text for `AGENTS.md`, so the Coder commits it in this PR.
+   - When the design repo needs a change, do not ask the Coder. List it for
+     Joan, who starts the Designer.
 5. Approve only when every acceptance criterion is met and no `must` is open.
    After 3 rounds, stop and tell Joan what is still open.
 
@@ -70,13 +77,14 @@ When the review is approved:
    `.github/pull_request_template.md` for the body.
 3. When the work comes from an issue, put `Closes #<n>` in the body. End the
    body with `Agent: Senior Dev` in the attribution line.
-4. Put anything that should outlive the PR under "Proposed rule changes" in the
-   body. Do not edit `AGENTS.md`.
+4. Under "Proposed rule changes" in the body, list the `AGENTS.md` changes in
+   this PR, so Joan can keep or drop them in review, and what the design repo
+   needs. Do not edit `AGENTS.md` yourself: the Coder does.
 5. Report the PR URL. Tell Joan to start the PR reviewer.
 
 ## 4. PR comments
 
-When Joan asks you to handle the PR reviewer's comments, read them with
+When Joan asks you to handle the reviewers' comments, read them with
 `gh pr view --comments`. For each one, decide accept or reject and say why in
 `review.md`. Only accepted comments go to the Coder. Push after the fixes. If
 you reply on GitHub, start the reply with `**Agent: Senior Dev**` and a blank

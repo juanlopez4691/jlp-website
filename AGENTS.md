@@ -14,7 +14,7 @@ The design is the source of truth. Do not invent layout, sizes or copy.
 
 - Design repo: `~/Projects/personal/jlp-website-design`. Use this path, not a
   relative one, because worktrees can live elsewhere (Orca puts them in
-  `~/orca/workspaces/`). Read `README.md`, `tokens.json` and
+  `~/orca/workspaces/`). Read `README.md`, `tokens.json`, `text-styles.md` and
   `components/<Name>/README.md` before building a component.
 - Penpot file: pages `00 Foundations`, `01 v1. Components`, `02 v1. Home`,
   `03 Content`, `04 v2. Components` and `05 v2. Home`. V2 is the design to
@@ -30,6 +30,8 @@ The design is the source of truth. Do not invent layout, sizes or copy.
   Run it without arguments for usage. Read `high_level_overview` first, then
   send Plugin API code with `penpot.sh code <file.js | ->`. Each call is a new
   session, so `storage` does not persist between calls.
+- Only the Designer (`.agents/team/designer.md`) changes the Penpot file.
+  Other agents ask it what the design says.
 - The design direction is "Color blocks".
 - Words matter: a full-width section of the page is a **block**, never a
   "band". Components are grouped as atoms (single elements), molecules (small
@@ -325,7 +327,7 @@ One feature or fix per worktree, one worktree per pull request.
    Agents post under Joan's `gh` login, so what an agent writes on GitHub must
    be told apart from what Joan writes. Every comment, review and reply starts
    with the line `**Agent: <role>**` and a blank line, where `<role>` is
-   `Senior Dev`, `PR reviewer` or `Coder`. A PR or issue body an agent creates
+   `Senior Dev`, `PR reviewer`, `Bug reviewer`, `Coder` or `Designer`. A PR or issue body an agent creates
    ends with `Agent: <role>` in its attribution line.
 
 ## Docs

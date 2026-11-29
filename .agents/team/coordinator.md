@@ -29,7 +29,8 @@ model with `--model` and its effort with `--effort`.
   `sed`, `tee` or shell redirects.
 - If a Coder round fails twice in a row, stop and tell Joan. Do not take over
   the implementation.
-- Start no other worker than the ones named below.
+- Start no other worker than the ones named below. Designer lookups are
+  subagents started with the Agent tool, not workers.
 - Never run `orca orchestration reset`, and never touch other runs or terminals.
 - Release every worker you start when it is done.
 - Workers share this worktree. Never run two that edit files at once. The two

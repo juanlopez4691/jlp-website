@@ -104,13 +104,9 @@ on pushes to `main`, and the Bun version lives in `packageManager` in
   A slider is a scroll container, which `view()` would follow, so below `md`
   it reveals once, on its wrapper, and its items use
   `md:motion-safe:scroll-triggered:reveal`.
-  The process steps are played by a `<script>` in `HowBlock.astro` (Web
-  Animations API), not by CSS: each number rises out of its rule with its
-  step's reveal, then in order each step draws its arrow and lifts once it is
-  in view; a step above the viewport is shown at rest. `relay` on each `<li>`
-  only hides the arrow until the script draws it. Once a step has played,
-  hovering it replays it (the number dips into the rule) and leaving eases the
-  lift back.
+  The process steps are played by the `<script>` in `HowBlock.astro` (Web
+  Animations API), not by CSS. `relay` on each `<li>` only hides the arrow
+  until the script draws it.
   Chrome triggers only the first of an element's animations, so give each
   triggered animation its own element or pseudo-element.
 - **Hero claim.** The hero `h1` cycles through the sentences of its content
@@ -135,16 +131,14 @@ on pushes to `main`, and the Bun version lives in `packageManager` in
   inside `@media (prefers-reduced-motion: no-preference)`, so users who prefer
   reduced motion get none. No client router (`ClientRouter` is JavaScript).
 - **Breakpoints are the defaults, and four are used**: base, `md` (768), `lg`
-  (1024) and `xl` (1280). Do not use `sm` or `2xl`, with two exceptions, on
-  purpose: from `sm` (640) the hero buttons sit in a row and the hero claim
-  grows from 56px to 72px. The second is the phone sliders: their columns in
-  view may break at `min-[620px]` (services) and `min-[680px]` (the others),
-  always under `slider:`. Between 768 and 1023px
-  the tablet layout applies. The header links show from `lg`, not from the `xl`
-  of its Penpot variant, and the hero image from `lg`, where it shrinks and the
-  text keeps its width. The quote block grows from `lg`: its marks are 224px
-  wide (192 on tablet, 288 on desktop) and its text column 768px (640 on
-  tablet, 896 on desktop). There is no fluid scaling and no `clamp()`.
+  (1024) and `xl` (1280); between 768 and 1023px the tablet layout applies.
+  `sm` and `2xl` are not used, with two exceptions: from `sm` (640) the hero
+  buttons sit in a row and the hero claim grows from 56px to 72px, and the
+  phone sliders may break at `min-[620px]` (services) or `min-[680px]` (the
+  others), always under `slider:`. On purpose, unlike Penpot: the header links
+  show from `lg`, not `xl`; the hero image shows from `lg`, where it shrinks
+  and the text keeps its width; and the quote block grows from `lg`. There is
+  no fluid scaling and no `clamp()`.
 - **Layout.** Blocks are full width. The inner container is
   `max-w-6xl mx-auto` (1152px), with `px-8` below `xl` and `xl:px-0` from `xl`.
   At 1280 the container is exactly 1152 wide, and the margin is the space
@@ -181,7 +175,8 @@ on pushes to `main`, and the Bun version lives in `packageManager` in
 - **Section arrow.** A block that has the arrow takes the color of the block
   above it as a prop (`arrow`: `saffron`, `coral`, `teal`, `mint` or `navy`; no
   prop means no arrow), so the block can follow any other. The page sets the
-  prop from its own block order. Never hard-code the color inside a block.
+  prop from its own block order (`resolveBlocks` in
+  `src/libs/blocks/resolve.ts`). Never hard-code the color inside a block.
   Tailwind only sees complete class names, so map each color to its class in a
   lookup object and do not build class names from strings. A block's background
   is `blockBackground(<type>)`, never a hand-written `bg-<color>`. Its text,
@@ -198,76 +193,43 @@ on pushes to `main`, and the Bun version lives in `packageManager` in
   report to `/cdn-cgi/rum`.
 - **Long-form pages** (legal pages, later the blog) are the one exception to
   copy living in `src/i18n/`: each is a Markdown file in
-  `src/content/pages/<lang>/<slug>.md`, with `title` and `updated` in the
-  frontmatter (and `noindex: true` to keep a page out of search engines after
-  launch, as the `content-test` reference pages do), and `src/pages/[lang]/[slug].astro`
-  renders it inside `Content`.
-  Pages that translate each other share a `translationKey` in the frontmatter,
-  which gives them their `alternate` links and the target of the language
-  switcher.
-  The h1 and the "last updated" line come from the frontmatter, so the body
-  has no h1. It starts at the first h2, or at an intro paragraph above it.
+  `src/content/pages/<lang>/<slug>.md`, rendered inside `Content` by
+  `src/pages/[lang]/[slug].astro`. The frontmatter has `title` and `updated`,
+  a `translationKey` shared by pages that translate each other (their
+  `alternate` links and the language switcher's target), and `noindex: true`
+  to keep a page out of search engines after launch, as the `content-test`
+  pages do. The h1 and the "last updated" line come from the frontmatter, so
+  the body starts at the first h2, or at an intro paragraph above it.
   What Markdown cannot write (definition lists, table and figure captions, a
-  blockquote attribution) is raw HTML in the file.
-  Three plugins handle Markdown, and none sees raw HTML.
-  `src/libs/markdownScrollable.ts` wraps tables in `.table-scroll`, adds
-  `tabindex` to tables and code blocks, and moves column alignment to classes,
-  so a raw table needs its own wrapper and a raw `pre` its own `tabindex`.
-  `src/libs/markdownLanguage.ts` gives external Markdown links a new tab and the
-  `navigation.newTab` hint, and translates the footnote labels, so a raw external
-  link needs its own `target`, `rel` and hint.
-  `src/libs/markdownHeadingIds.ts` gives each heading an accent-free id, in the
-  style of a WordPress slug, so a raw heading needs its own unique id. Its test
-  runs with `bun run test` and on every build.
-  `article.css` draws the icon of the `IconExternalLink` atom on any link with
-  `target="_blank"`. Syntax
-  highlighting stays off for the CSP. The page copy is `contentPage`, because
-  the title comes from the frontmatter. Astro
-  caches rendered content: after changing a plugin, delete
-  `.astro/data-store.json` and `node_modules/.astro/data-store.json`.
+  blockquote attribution) is raw HTML, and the Markdown plugins in `src/libs/`
+  do not see it: a raw table needs its own `.table-scroll` wrapper, a raw `pre`
+  its own `tabindex`, a raw external link its own `target`, `rel` and
+  `navigation.newTab` hint, and a raw heading its own unique id. Syntax
+  highlighting stays off for the CSP. Astro caches rendered content: after
+  changing a plugin, delete `.astro/data-store.json` and
+  `node_modules/.astro/data-store.json`.
 - **Languages.** Spanish (default) and English, at `/es` and `/en`, with
-  Astro's i18n routing. `/` and the 404 page's own paths (`/404`, `/es/404`,
-  `/en/404`) run the Worker (`src/worker.ts`), set in `run_worker_first`. `/`
-  redirects with a 302 to the first language in the browser's
-  `Accept-Language` that the site has (Catalan reads Spanish), otherwise to
-  `/en`. The three 404 paths are served from `dist/` through the `ASSETS`
-  binding with status 404, because the built `404.html` files are otherwise
-  reachable with a 200. Any other missing path never reaches the Worker:
-  `not_found_handling: "404-page"` in `wrangler.jsonc` serves the nearest
-  `404.html` with status 404, so `/es/<missing>` gets `src/pages/[lang]/404.astro`
-  in Spanish and `/en/<missing>` in English. A path with no language prefix gets
-  the root `404.html`, built from `src/pages/404.astro` in English. Both pages
-  render the `src/layouts/NotFound.astro` template. Cloudflare only finds a flat
-  `<lang>/404.html`, which is why `astro.config.mjs` sets
-  `build.format: "preserve"`. In `bun run dev` no Worker runs, `/` goes to
-  `/es`, and `src/pages/404.astro` answers every missing path, so
-  `/es/<missing>` shows the English 404 there too. Pages live in
-  `src/pages/[lang]/`.
+  Astro's i18n routing; pages live in `src/pages/[lang]/`. Build links with
+  `getRelativeLocaleUrl` from `astro:i18n`. `src/worker.ts` answers `/` (a
+  redirect to the browser's language) and the 404 page's own paths, as its
+  comments explain. Any other missing path never reaches it: Cloudflare serves
+  the nearest `404.html` (`not_found_handling` in `wrangler.jsonc`), and both
+  404 pages render `src/layouts/NotFound.astro`.
   Only site-wide copy lives in `src/i18n/es/` and `src/i18n/en/`, one file per
   section (header, footer, navigation, language switcher, slider, quote, meta
-  and `contentPage`), and each `en/` file is typed against its `es/` counterpart,
-  so keys cannot drift: the `es/` file exports its shape as `<Name>Copy`
-  (`HeaderCopy`) and the `en/` file uses it. `useTranslations(locale, section)`
-  returns one section. The `copySections` map in `eslint.config.js` keeps it to
-  the section each file may read, plus `navigation` for the shared links.
-  Blocks hold no copy: each takes its content as props.
-  Block copy and page copy live in the page entries,
-  `src/content/home/<lang>.yaml` and `src/content/not-found/<lang>.yaml`, with
-  the title, the description and the ordered blocks with their full copy. Each
-  block type has a Zod schema in `src/libs/blocks/`, one file per block, and
-  they are strict, so a missing, misspelled or unknown field fails the build.
-  `getHomePage(lang)` in `src/libs/home.ts` reads the entry and checks that each
-  `navigation.sections` key matches a block id on Home. `resolveBlocks` in
-  `src/libs/blocks/resolve.ts` computes the arrow of each block from the block
-  order. An entry sets a block's `id` for its anchor, and `arrow: false` to
-  turn its arrow off.
-  `getNotFoundPage(lang)` reads the 404 entry.
-  Build links with `getRelativeLocaleUrl` from `astro:i18n`. Adding a language
-  means updating `astro.config.mjs`, `src/i18n/index.ts` and `pickLocale` in
-  `src/worker.ts`, creating its folders with the same files, here and in
-  `src/content/pages/`, adding `src/content/home/<lang>.yaml` and
-  `src/content/not-found/<lang>.yaml`, and adding it to
-  `src/libs/markdownLanguage.ts`.
+  and `contentPage`). Each `es/` file exports its shape as `<Name>Copy`
+  (`HeaderCopy`), and its `en/` counterpart is typed against it, so keys
+  cannot drift. `useTranslations(locale, section)` returns one section, and
+  the `copySections` map in `eslint.config.js` keeps each file to its own
+  section plus `navigation`.
+  Blocks hold no copy: each takes its content as props. Block and page copy
+  live in the page entries, `src/content/home/<lang>.yaml` and
+  `src/content/not-found/<lang>.yaml` (title, description and the ordered
+  blocks), read by `getHomePage(lang)` and `getNotFoundPage(lang)`. Each block
+  type has a strict Zod schema in `src/libs/blocks/`, so a missing, misspelled
+  or unknown field fails the build. An entry sets a block's `id` for its
+  anchor, and `arrow: false` to turn its arrow off. To add a language, follow
+  "Languages" in `README.md`.
 - **Comments.** Only where the code cannot explain itself, and then why, not
   what or how. In scripts and TypeScript, a comment inside code is `//` on
   each line, however many lines it takes. A doc comment on a declaration is

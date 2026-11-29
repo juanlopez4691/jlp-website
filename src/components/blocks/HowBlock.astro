@@ -65,8 +65,9 @@ const { id, arrow, class: className, ...process } = Astro.props
 <script>
   /*
    * Each number rises out of its rule as its step is revealed. Then, in order,
-   * each step draws its arrow and lifts once it is in view. Hovering a step that
-   * has played replays it.
+   * each step draws its arrow and lifts once it is in view; a step above the
+   * viewport is shown at rest. Hovering a step that has played replays it (the
+   * number dips into its rule), and leaving eases the lift back.
    */
   const STEP_MS = 700
   // The lift moves the <li>, which is also the hover area. Its pb-4 keeps the

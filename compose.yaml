@@ -22,6 +22,8 @@ services:
       - .:/app
       - node_modules:/app/node_modules
       - "${GIT_COMMON_DIR:?run rift setup first}:${GIT_COMMON_DIR}"
+      # The Penpot exports, for `bun run screenshots`.
+      - "${HOME}/Projects/personal/jlp-website-design:/design:ro"
     environment:
       NODE_ENV: development
       ASTRO_DEV_HMR_CLIENT_PORT: "${ASTRO_DEV_HMR_CLIENT_PORT:-443}"

@@ -12,6 +12,7 @@
     "check": "astro check",
     "dev": "astro dev",
     "test": "bun test",
+    "screenshots": "bun scripts/screenshots.ts",
     "build": "bun run test && astro build",
     "preview": "bun run build && wrangler dev",
     "deploy": "ALLOW_MISSING_DOWNLOADS=0 bun run build && wrangler deploy",

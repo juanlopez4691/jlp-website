@@ -21,11 +21,11 @@
     "prepare": "husky"
   },
   "lint-staged": {
-    "*.{ts,astro}": [
+    "*.{ts,astro,css}": [
       "eslint --fix",
       "prettier --write"
     ],
-    "*.{tsx,js,mjs,cjs,json,md,css,yaml,yml}": "prettier --write"
+    "*.{tsx,js,mjs,cjs,json,md,yaml,yml}": "prettier --write"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.4.10",
@@ -40,9 +40,10 @@
     "@astrojs/check": "^0.9.12",
     "@commitlint/cli": "^21.2.4",
     "@commitlint/config-conventional": "^21.2.4",
+    "@eslint/css": "^2.0.1",
     "@eslint/js": "^10.0.1",
-    "@types/node": "^24",
     "@types/bun": "^1.4.5",
+    "@types/node": "^24",
     "clsx": "^2.1.1",
     "eslint": "^10.15.0",
     "eslint-plugin-astro": "^3.2.0",

@@ -1,6 +1,7 @@
 ---
 // Paths with no language get English, the fallback of pickLocale in
-// src/worker.ts.
+// src/worker.ts. In bun run dev, with no Worker and no Cloudflare 404
+// handling, it answers every missing path, /es ones included.
 import NotFound from "@/layouts/NotFound.astro"
 ---
 

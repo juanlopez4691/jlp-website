@@ -179,7 +179,8 @@ on pushes to `main`, and the Bun version lives in `packageManager` in
 - **Section arrow.** A block that has the arrow takes the color of the block
   above it as a prop (`arrow`: `saffron`, `coral`, `teal`, `mint` or `navy`; no
   prop means no arrow), so the block can follow any other. The page sets the
-  prop from its own block order. Never hard-code the color inside a block.
+  prop from its own block order (`resolveBlocks` in
+  `src/libs/blocks/resolve.ts`). Never hard-code the color inside a block.
   Tailwind only sees complete class names, so map each color to its class in a
   lookup object and do not build class names from strings. A block's background
   is `blockBackground(<type>)`, never a hand-written `bg-<color>`. Its text,
@@ -212,48 +213,27 @@ on pushes to `main`, and the Bun version lives in `packageManager` in
   changing a plugin, delete `.astro/data-store.json` and
   `node_modules/.astro/data-store.json`.
 - **Languages.** Spanish (default) and English, at `/es` and `/en`, with
-  Astro's i18n routing. `/` and the 404 page's own paths (`/404`, `/es/404`,
-  `/en/404`) run the Worker (`src/worker.ts`), set in `run_worker_first`. `/`
-  redirects with a 302 to the first language in the browser's
-  `Accept-Language` that the site has (Catalan reads Spanish), otherwise to
-  `/en`. The three 404 paths are served from `dist/` through the `ASSETS`
-  binding with status 404, because the built `404.html` files are otherwise
-  reachable with a 200. Any other missing path never reaches the Worker:
-  `not_found_handling: "404-page"` in `wrangler.jsonc` serves the nearest
-  `404.html` with status 404, so `/es/<missing>` gets `src/pages/[lang]/404.astro`
-  in Spanish and `/en/<missing>` in English. A path with no language prefix gets
-  the root `404.html`, built from `src/pages/404.astro` in English. Both pages
-  render the `src/layouts/NotFound.astro` template. Cloudflare only finds a flat
-  `<lang>/404.html`, which is why `astro.config.mjs` sets
-  `build.format: "preserve"`. In `bun run dev` no Worker runs, `/` goes to
-  `/es`, and `src/pages/404.astro` answers every missing path, so
-  `/es/<missing>` shows the English 404 there too. Pages live in
-  `src/pages/[lang]/`.
+  Astro's i18n routing; pages live in `src/pages/[lang]/`. Build links with
+  `getRelativeLocaleUrl` from `astro:i18n`. `src/worker.ts` answers `/` (a
+  redirect to the browser's language) and the 404 page's own paths, as its
+  comments explain. Any other missing path never reaches it: Cloudflare serves
+  the nearest `404.html` (`not_found_handling` in `wrangler.jsonc`), and both
+  404 pages render `src/layouts/NotFound.astro`.
   Only site-wide copy lives in `src/i18n/es/` and `src/i18n/en/`, one file per
   section (header, footer, navigation, language switcher, slider, quote, meta
-  and `contentPage`), and each `en/` file is typed against its `es/` counterpart,
-  so keys cannot drift: the `es/` file exports its shape as `<Name>Copy`
-  (`HeaderCopy`) and the `en/` file uses it. `useTranslations(locale, section)`
-  returns one section. The `copySections` map in `eslint.config.js` keeps it to
-  the section each file may read, plus `navigation` for the shared links.
-  Blocks hold no copy: each takes its content as props.
-  Block copy and page copy live in the page entries,
-  `src/content/home/<lang>.yaml` and `src/content/not-found/<lang>.yaml`, with
-  the title, the description and the ordered blocks with their full copy. Each
-  block type has a Zod schema in `src/libs/blocks/`, one file per block, and
-  they are strict, so a missing, misspelled or unknown field fails the build.
-  `getHomePage(lang)` in `src/libs/home.ts` reads the entry and checks that each
-  `navigation.sections` key matches a block id on Home. `resolveBlocks` in
-  `src/libs/blocks/resolve.ts` computes the arrow of each block from the block
-  order. An entry sets a block's `id` for its anchor, and `arrow: false` to
-  turn its arrow off.
-  `getNotFoundPage(lang)` reads the 404 entry.
-  Build links with `getRelativeLocaleUrl` from `astro:i18n`. Adding a language
-  means updating `astro.config.mjs`, `src/i18n/index.ts` and `pickLocale` in
-  `src/worker.ts`, creating its folders with the same files, here and in
-  `src/content/pages/`, adding `src/content/home/<lang>.yaml` and
-  `src/content/not-found/<lang>.yaml`, and adding it to
-  `src/libs/markdownLanguage.ts`.
+  and `contentPage`). Each `es/` file exports its shape as `<Name>Copy`
+  (`HeaderCopy`), and its `en/` counterpart is typed against it, so keys
+  cannot drift. `useTranslations(locale, section)` returns one section, and
+  the `copySections` map in `eslint.config.js` keeps each file to its own
+  section plus `navigation`.
+  Blocks hold no copy: each takes its content as props. Block and page copy
+  live in the page entries, `src/content/home/<lang>.yaml` and
+  `src/content/not-found/<lang>.yaml` (title, description and the ordered
+  blocks), read by `getHomePage(lang)` and `getNotFoundPage(lang)`. Each block
+  type has a strict Zod schema in `src/libs/blocks/`, so a missing, misspelled
+  or unknown field fails the build. An entry sets a block's `id` for its
+  anchor, and `arrow: false` to turn its arrow off. To add a language, follow
+  "Languages" in `README.md`.
 - **Comments.** Only where the code cannot explain itself, and then why, not
   what or how. In scripts and TypeScript, a comment inside code is `//` on
   each line, however many lines it takes. A doc comment on a declaration is

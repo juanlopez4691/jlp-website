@@ -88,10 +88,8 @@ on pushes to `main`, and the Bun version lives in `packageManager` in
 
 - **Tailwind-native.** Use default classes and values. Add a custom value only
   when the design needs one and Tailwind has none; it goes in `theme.css`.
-  A value with a single use is an arbitrary value instead, with no token: the
-  two radii with no class, 28px and 48px, are `rounded-[28px]` and
-  `rounded-[48px]`, the hero claim is `text-[3.5rem]` and `xl:text-[5rem]`,
-  and the 404 title is `lg:text-[12.5rem]`.
+  A value with a single use is an arbitrary value instead, such as
+  `rounded-[28px]`, with no token.
 - **Scroll-driven animations.** Their `@keyframes` go in `theme.css`, outside
   `@theme`, because Tailwind drops theme keyframes that no `--animate-*` uses.
   Gate them with the `scroll-driven:` variant and use the `scroll-linked`

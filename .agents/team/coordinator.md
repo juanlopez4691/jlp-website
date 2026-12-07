@@ -112,9 +112,13 @@ resume after its last line instead of starting again.
    printed.
 
 5. **Comments.** Do "4. PR comments" in `senior-dev.md`. Send the accepted ones
-   to the Coder as one more round, then push.
+   to the Coder as one more round, then push. If you pushed fixes, start the PR
+   reviewer once more, as in step 4, with the task spec: "You are the PR
+   reviewer. Read `.agents/team/pr-reviewer.md` and re-check PR #<number>. Do
+   not read `.agents/work/`." Do not loop: its new comments go to Joan in step 6,
+   not to the Coder.
 6. **Finish.** Tell Joan the PR is ready for review, with the URL, the number of
-   rounds used, the tasks that ran, and anything left open. Do not merge or
-   close.
+   rounds used, the tasks that ran, and anything left open, including the
+   re-check's comments. Do not merge or close.
 
 After each step, add its line to `.agents/work/run.md`.

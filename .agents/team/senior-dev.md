@@ -63,7 +63,8 @@ Input: `.agents/work/handoff.md` and the branch.
    - Accessibility and clarity of the code.
 5. Write `.agents/work/review.md` from `.agents/templates/review.md`. Each
    finding says what is wrong, where, and the exact change you want. Mark each
-   `must`, `should` or `nit`. Do not fix the code yourself.
+   `must`, `should` or `nit`, and say who found it (you or `code-review`). Do
+   not fix the code yourself.
    - When the work shows a rule that should outlive the PR (a convention, an
      exception, a decision Joan made), add a `should` finding with the exact
      text for `AGENTS.md`, so the Coder commits it in this PR.

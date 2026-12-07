@@ -46,23 +46,21 @@ breakpoint.
 
 Input: `.agents/work/handoff.md` and the branch.
 
-1. Read `spec.md`, `handoff.md` and `git diff origin/main...HEAD`.
+1. Read `handoff.md` and `git diff origin/main...HEAD --stat`. Do not read the
+   full diff: the subagents below do.
 2. Run `sh .agents/team/checks.sh` yourself. Do not trust the handoff.
-3. Then review:
-   - KISS: is it the simplest thing that meets the spec?
-   - DRY: is there an existing component or helper it should use?
-   - Robustness: long or empty text, missing props, both languages, all four
-     breakpoints.
-   - Security: nothing that breaks the CSP (no inline `<style>` or `<script>`,
-     no external hosts), no unescaped HTML (`set:html`) without a reason.
-   - Accessibility and clarity of the code.
-   - Design: run `docker compose exec app bun run screenshots <type>...` once,
-     with the type of each block the PR changes, as in the Home entry (`hero`,
-     `work`; each run replaces the last), and compare each
-     `screenshots/<Name>/<size>.png` with its `<size>.design.png`. A
-     difference the spec does not explain is a finding. Say in `review.md`
-     which blocks and widths you compared.
-4. Write `.agents/work/review.md` from `.agents/templates/review.md`. Each
+3. Start the `spec-reviewer` subagent (Agent tool, with the model and
+   effort of "Spec review" in the Settings of `coordinator.md`). Its answer
+   per criterion is the base of your findings. Code quality (KISS, DRY,
+   robustness, security, accessibility) is the PR reviewer's job.
+4. Design: run `docker compose exec app bun run screenshots <type>...` once,
+   with the type of each block the PR changes, as in the Home entry (`hero`,
+   `work`; each run replaces the last). Then ask the Designer (as in "1. Spec")
+   to compare each `screenshots/<Name>/<size>.png` with its
+   `<size>.design.png`. Do not open the images yourself. A difference the spec
+   does not explain is a finding. Say in `review.md` which blocks and widths
+   were compared.
+5. Write `.agents/work/review.md` from `.agents/templates/review.md`. Each
    finding says what is wrong, where, and the exact change you want. Mark each
    `must`, `should` or `nit`. Do not fix the code yourself.
    - When the work shows a rule that should outlive the PR (a convention, an
@@ -70,7 +68,7 @@ Input: `.agents/work/handoff.md` and the branch.
      text for `AGENTS.md`, so the Coder commits it in this PR.
    - When the design repo needs a change, do not ask the Coder. List it for
      Joan, who starts the Designer.
-5. Approve only when every acceptance criterion is met and no `must` is open.
+6. Approve only when every acceptance criterion is met and no `must` is open.
    After 3 rounds, stop and tell Joan what is still open.
 
 ## 3. Pull request

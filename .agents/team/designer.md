@@ -33,6 +33,9 @@ nothing, in Penpot or on disk.
 - Name the page, board and layer each value comes from.
 - If Penpot and the design repo disagree, say so. Penpot wins.
 - If the design does not say, answer "not in the design". Never fill a gap.
+- Asked to compare screenshots, list the visible differences between each
+  `<size>.png` and its `<size>.design.png`, per block and width, or say there
+  are none.
 
 ## Change
 

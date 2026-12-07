@@ -202,15 +202,22 @@ I use [Orca](https://www.onorca.dev/) and create a worktree there for each
 feature. Pointing its setup and archive scripts at rift gives every new
 worktree a running Docker environment, with no manual step:
 
-| Orca setting                                     | Value                                    |
-| ------------------------------------------------ | ---------------------------------------- |
-| Setup script                                     | `cd "$ORCA_WORKTREE_PATH" && rift setup` |
-| When to run                                      | Run by default                           |
-| Wait for setup to complete before starting agent | On                                       |
-| Archive script                                   | `cd "$ORCA_WORKTREE_PATH" && rift down`  |
+| Orca setting                                     | Value                                   |
+| ------------------------------------------------ | --------------------------------------- |
+| Setup script                                     | The script below                        |
+| When to run                                      | Run by default                          |
+| Wait for setup to complete before starting agent | On                                      |
+| Archive script                                   | `cd "$ORCA_WORKTREE_PATH" && rift down` |
 
-Setup starts the worktree's containers before the agent gets to work; archive
-stops them once the worktree is gone.
+```sh
+cd "$ORCA_WORKTREE_PATH" && rift setup && mkdir -p public/downloads &&
+  cp -c "$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")"/public/downloads/*.pdf public/downloads/
+```
+
+Setup starts the worktree's containers before the agent gets to work and copies
+the CV PDFs from the main checkout (`cp -c` makes an APFS clone, which takes no
+extra space); archive stops them once the worktree is gone. If the main checkout
+has no CV PDFs, the copy fails and so does the setup: put them there first.
 
 ### Option B: without Docker
 
@@ -318,12 +325,12 @@ and `/404`, `/es/404` and `/en/404` answer the 404 page with status 404. A
 missing path gets the 404 page of its language, `/es/…` in Spanish and
 `/en/…` in English.
 
-The CV PDFs (`cv-joan_lopez-es.pdf` and `cv-joan_lopez-en.pdf`) are not in
-git. Put them in `public/downloads/`, in every checkout and worktree, or
-`build` (and so `preview` and `deploy`) fails and names the missing file. The
-file names come from the CV links in `src/i18n/<lang>/navigation.ts`. CI sets
-`ALLOW_MISSING_DOWNLOADS=1` to build without them and only warns; `deploy`
-always checks.
+The CV PDFs (`cv-joan_lopez-es.pdf` and `cv-joan_lopez-en.pdf`) are not in git.
+Put them in `public/downloads/`, in every checkout and worktree (the Orca setup
+script copies them), or `build` (and so `preview` and `deploy`) fails and names
+the missing file. The file names come from the CV links in
+`src/i18n/<lang>/navigation.ts`. CI sets `ALLOW_MISSING_DOWNLOADS=1` to build
+without them and only warns; `deploy` always checks.
 
 ```bash
 bun run deploy

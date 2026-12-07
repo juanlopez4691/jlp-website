@@ -16,6 +16,8 @@ Change the agents, models and efforts here. Pass each worker its model with
 
 - Coder agent: `pi`
 - Coder model: `commandcode/deepseek/deepseek-v4.1-flash`
+- Coder fallback model: `commandcode/moonshotai/Kimi-K3.1-Pro`, after 2 failed
+  rounds
 - Reviewer agent: `claude`
 - Reviewer model: `claude-sonnet-5-5`, effort `medium`
 - Bug reviewer agent: `pi`
@@ -31,8 +33,8 @@ Change the agents, models and efforts here. Pass each worker its model with
 - Only a Coder worker changes the code. You write in `.agents/work/` and
   nowhere else, and a hook blocks anything else. Do not work around it with
   `sed`, `tee` or shell redirects.
-- If a Coder round fails twice in a row, stop and tell Joan. Do not take over
-  the implementation.
+- If a Coder round fails on the fallback model, stop and tell Joan. Do not
+  take over the implementation.
 - Start no other worker than the ones named below. Designer lookups and
   spec reviews are subagents started with the Agent tool, not workers.
 - Never run `orca orchestration reset`, and never touch other runs or terminals.
@@ -79,7 +81,8 @@ resume after its last line instead of starting again.
       or the "Fix a review" section for `.agents/work/review.md` in later
       rounds. Finish with `worker_done`."
    2. Start the worker with `worker-start --task <id> --worktree current
---agent <coder agent> --model <coder model>`.
+--agent <coder agent> --model <coder model>`, or the fallback model once
+      it has taken over.
    3. End your turn. Orca wakes you when the worker reports. Run the `check`
       command the wake gives you and handle the whole batch. Answer a
       `question` with `reply` from the spec. If the spec does not answer it,
@@ -89,7 +92,9 @@ resume after its last line instead of starting again.
       look with `worker-show` and `worker-read`, then decide.
    5. After an accepted `worker_done`, run `worker-release`.
    6. Check that `.agents/work/handoff.md` exists and that the code changed
-      (`git diff origin/main...HEAD --stat`). If not, the round failed.
+      (`git diff origin/main...HEAD --stat`). If not, the round failed: run it
+      again, not counted in the 3. After 2 failures, use the fallback model
+      for the rest of the run.
    7. Review as "2. Review" in `senior-dev.md` says: run the checks yourself
       and write `.agents/work/review.md` with the `Verdict:` line.
    8. If the verdict is "approved", leave the loop. If it is "changes
@@ -125,10 +130,10 @@ resume after its last line instead of starting again.
 6. **Finish.** Add one line to "How it was checked" in the PR body (read it
    with `gh pr view <n> --json body -q .body`, then write the whole body back
    with `gh pr edit --body-file`, which replaces it): `Agent run:`, then the
-   Coder rounds, what the bug review script printed and the gate score (or
-   "not run"), and the accepted findings per source (Senior Dev, PR reviewer,
-   Bug reviewer). Then tell Joan the PR is ready for review, with the URL, that
-   line, and anything left open, including the re-check's comments. Do not
-   merge or close.
+   Coder rounds (with failures and models), what the bug review script printed
+   and the gate score (or "not run"), and the accepted findings per source
+   (Senior Dev, PR reviewer, Bug reviewer). Then tell Joan the PR is ready for
+   review, with the URL, that line, and anything left open, including the
+   re-check's comments. Do not merge or close.
 
 After each step, add its line to `.agents/work/run.md`.

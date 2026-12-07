@@ -10,9 +10,9 @@ Verdict: approved | changes requested
 
 ### Findings
 
-| #   | Level | By  | Where | Problem | Change requested |
-| --- | ----- | --- | ----- | ------- | ---------------- |
-| 1   | must  |     |       |         |                  |
+| #   | Level | Where | Problem | Change requested |
+| --- | ----- | ----- | ------- | ---------------- |
+| 1   | must  |       |         |                  |
 
 Levels: `must` blocks approval and names the case that fails (a bug, a broken
 criterion or `AGENTS.md` rule). `should` is expected, `nit` is optional.

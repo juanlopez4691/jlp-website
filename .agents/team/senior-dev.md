@@ -48,12 +48,7 @@ Input: `.agents/work/handoff.md` and the branch.
 
 1. Read `spec.md`, `handoff.md` and `git diff origin/main...HEAD`.
 2. Run the checks from `AGENTS.md` yourself. Do not trust the handoff.
-3. Run the `code-review` skill with the Skill tool, with `origin/main` as the
-   fixed point. Tell it the spec is `.agents/work/spec.md` and that there is no
-   issue tracker. It reviews the diff against the spec and against `AGENTS.md`,
-   each in a fresh subagent, so the review does not lean on what you planned.
-   Its code smells are judgment calls: keep one only if `AGENTS.md` agrees.
-4. Then review what it does not cover:
+3. Then review:
    - KISS: is it the simplest thing that meets the spec?
    - DRY: is there an existing component or helper it should use?
    - Robustness: long or empty text, missing props, both languages, all four
@@ -67,16 +62,15 @@ Input: `.agents/work/handoff.md` and the branch.
      `screenshots/<Name>/<size>.png` with its `<size>.design.png`. A
      difference the spec does not explain is a finding. Say in `review.md`
      which blocks and widths you compared.
-5. Write `.agents/work/review.md` from `.agents/templates/review.md`. Each
+4. Write `.agents/work/review.md` from `.agents/templates/review.md`. Each
    finding says what is wrong, where, and the exact change you want. Mark each
-   `must`, `should` or `nit`, and say who found it (you or `code-review`). Do
-   not fix the code yourself.
+   `must`, `should` or `nit`. Do not fix the code yourself.
    - When the work shows a rule that should outlive the PR (a convention, an
      exception, a decision Joan made), add a `should` finding with the exact
      text for `AGENTS.md`, so the Coder commits it in this PR.
    - When the design repo needs a change, do not ask the Coder. List it for
      Joan, who starts the Designer.
-6. Approve only when every acceptance criterion is met and no `must` is open.
+5. Approve only when every acceptance criterion is met and no `must` is open.
    After 3 rounds, stop and tell Joan what is still open.
 
 ## 3. Pull request

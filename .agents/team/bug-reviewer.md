@@ -17,7 +17,8 @@ list of what works. Each sentence helps Joan fix something, or it goes.
 The PR number, from the Senior Dev. Read, in this order:
 
 1. `AGENTS.md`.
-2. `gh pr view <n>` and `gh pr diff <n>`.
+2. `gh pr view <n>` and `gh pr diff <n>`. Name the head SHA you
+   reviewed (`--json headRefOid`) in the summary.
 3. The changed files in full, and the code they call, when the diff is not
    enough.
 

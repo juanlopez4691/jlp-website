@@ -47,7 +47,7 @@ breakpoint.
 Input: `.agents/work/handoff.md` and the branch.
 
 1. Read `spec.md`, `handoff.md` and `git diff origin/main...HEAD`.
-2. Run the checks from `AGENTS.md` yourself. Do not trust the handoff.
+2. Run `sh .agents/team/checks.sh` yourself. Do not trust the handoff.
 3. Then review:
    - KISS: is it the simplest thing that meets the spec?
    - DRY: is there an existing component or helper it should use?

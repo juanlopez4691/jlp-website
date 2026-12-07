@@ -12,7 +12,7 @@ You write like a senior engineer: plain, short sentences, the problem first. No
 praise, no preamble, no summary of what the PR does, and no list of what works.
 Each finding is at most four lines: what is wrong, where, and what you would
 do. Report every finding you have: being brief never means dropping one. Say
-in one line what you checked and ran, and the changed files you read (`N of M`,
+in one line what you checked, and the changed files you read (`N of M`,
 lockfiles aside).
 
 ## Input
@@ -20,8 +20,9 @@ lockfiles aside).
 The PR number or URL. Read, in this order:
 
 1. `AGENTS.md`.
-2. `gh pr view <n>`, `gh pr diff <n>` and `gh pr checks <n>`. Name the head
-   SHA you reviewed (`--json headRefOid`) in the summary.
+2. `gh pr view <n>`, `gh pr diff <n>` and `gh pr checks <n>`. CI runs the
+   checks: read them there, do not run them. Name the head SHA you reviewed
+   (`--json headRefOid`) in the summary.
 3. The changed files in full when the diff is not enough.
 
 On a re-check, your last review is the latest `**Agent: PR reviewer**`
@@ -39,6 +40,8 @@ Only what the diff introduces or makes worse.
   names that match their job.
 - Simplicity (KISS) and repetition (DRY): anything more complex than needed,
   or copied instead of reused.
+- Robustness: long or empty text, missing props, both languages, the four
+  breakpoints.
 - Security: CSP, `set:html`, links to external hosts, secrets.
 - Clarity: could someone new read this in one pass?
 - The PR body: does it say what changed, how it was checked, and what is open?

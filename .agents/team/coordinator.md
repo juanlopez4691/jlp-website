@@ -21,6 +21,8 @@ Change the agents, models and efforts here. Pass each worker its model with
 - Bug reviewer agent: `pi`
 - Bug reviewer model: `commandcode/zai-org/GLM-5.3`, effort `high`
 - Designer lookup (Agent tool): model `sonnet`, effort `medium`
+- Spec review (Agent tool, `spec-reviewer`): model `sonnet`, effort
+  `medium`
 - Review rounds: at most 3
 
 Orca starts each worker as a plain `claude` or `pi` session, so these lines are
@@ -35,8 +37,8 @@ the same commit.
   `sed`, `tee` or shell redirects.
 - If a Coder round fails twice in a row, stop and tell Joan. Do not take over
   the implementation.
-- Start no other worker than the ones named below. Designer lookups are
-  subagents started with the Agent tool, not workers.
+- Start no other worker than the ones named below. Designer lookups and
+  spec reviews are subagents started with the Agent tool, not workers.
 - Never run `orca orchestration reset`, and never touch other runs or terminals.
 - Release every worker you start when it is done.
 - Workers share this worktree. Never run two that edit files at once. The two

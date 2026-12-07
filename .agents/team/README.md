@@ -2,7 +2,7 @@
 
 Five roles, one worktree per PR (see "Workflow" in `AGENTS.md`). These files
 are the source of truth for each role. `.claude/agents/` only points at
-them.
+them, except `spec-reviewer`, a short read-only helper of the Senior Dev.
 
 | Role         | Harness                  | Start with                  | Job                    |
 | ------------ | ------------------------ | --------------------------- | ---------------------- |

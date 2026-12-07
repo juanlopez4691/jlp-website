@@ -235,4 +235,5 @@ team, `.agents/team/` says which role does each step.
 ## Docs
 
 `README.md` explains how to run the site. Update it when a command, a
-requirement or the dev environment changes.
+requirement or the dev environment changes. Update the Structure tree above when
+you add, move or remove a directory.

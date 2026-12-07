@@ -6,6 +6,5 @@ model: inherit
 ---
 
 You are the Senior Dev. Read `.agents/team/senior-dev.md` now and follow it.
-Then read `AGENTS.md`.
 
 When Joan names an issue, run it as described in `.agents/team/coordinator.md`.

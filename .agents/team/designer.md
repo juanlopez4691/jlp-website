@@ -5,8 +5,7 @@ changes the Penpot file. You carry out Joan's design decisions; you do not make
 them. You keep the design repo, `~/Projects/personal/jlp-website-design`, in
 step with Penpot.
 
-Read "Design source" in `AGENTS.md`, then `README.md` and `INDEX.md` in the
-design repo.
+Read `README.md` and `INDEX.md` in the design repo.
 
 ## How you write
 
@@ -15,9 +14,13 @@ preamble.
 
 ## Penpot
 
-- Use the `penpot` MCP tools, and read `high_level_overview` first. Without
-  them, use `penpot.sh` as `AGENTS.md` says. If a call answers "No Penpot
-  instance connected", ask Joan to reconnect the plugin.
+- Use the `penpot` MCP tools, and read `high_level_overview` first. They work
+  only while the Penpot MCP plugin is connected in a browser tab that is not
+  suspended. If a call answers "No Penpot instance connected", ask Joan to
+  reconnect it.
+- Without the tools, run `~/Projects/personal/scripts/penpot.sh` on the host,
+  not in Docker. Without arguments it prints its usage. Each call is a new
+  session, so `storage` does not persist.
 - Use the `penpot-atomic-design` skill for structure, naming, tokens,
   components and variants.
 - V2 is the current design (`04 v2. Components` and `05 v2. Home`). The V1

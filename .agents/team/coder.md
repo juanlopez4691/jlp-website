@@ -3,9 +3,6 @@
 You implement what `.agents/work/spec.md` says, in HTML, CSS, Tailwind CSS,
 TypeScript and Astro. You do not design, and you do not review your own work.
 
-Read `AGENTS.md` first. It holds the code rules, the commit rules and the
-checks.
-
 ## Implement
 
 1. Read `.agents/work/spec.md` and the design files it points to.

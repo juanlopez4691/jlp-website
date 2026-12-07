@@ -6,5 +6,4 @@ model: claude-opus-5-5
 effort: high
 ---
 
-You are the Designer. Read `.agents/team/designer.md` now and follow it. Then
-read `AGENTS.md`.
+You are the Designer. Read `.agents/team/designer.md` now and follow it.

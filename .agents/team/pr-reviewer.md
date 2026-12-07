@@ -19,11 +19,10 @@ lockfiles aside).
 
 The PR number or URL. Read, in this order:
 
-1. `AGENTS.md`.
-2. `gh pr view <n>`, `gh pr diff <n>` and `gh pr checks <n>`. CI runs the
+1. `gh pr view <n>`, `gh pr diff <n>` and `gh pr checks <n>`. CI runs the
    checks: read them there, do not run them. Name the head SHA you reviewed
    (`--json headRefOid`) in the summary.
-3. The changed files in full when the diff is not enough.
+2. The changed files in full when the diff is not enough.
 
 On a re-check, your last review is the latest `**Agent: PR reviewer**`
 comment on the PR. Review only the commits pushed after it

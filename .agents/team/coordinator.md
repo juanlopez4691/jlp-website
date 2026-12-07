@@ -50,6 +50,9 @@ Keep `.agents/work/run.md`: one line per finished step, with the step name and
 the ids involved (run, task, dispatch, PR). If it already exists when you start,
 resume after its last line instead of starting again.
 
+`run.md` is lost with the worktree, so the totals of a run go to the PR body
+(step 6). They show over time which steps find what.
+
 ## Before you start
 
 1. The issue has the `ai:ready` label. If not, stop and ask Joan.
@@ -115,10 +118,14 @@ resume after its last line instead of starting again.
    to the Coder as one more round, then push. If you pushed fixes, start the PR
    reviewer once more, as in step 4, with the task spec: "You are the PR
    reviewer. Read `.agents/team/pr-reviewer.md` and re-check PR #<number>. Do
-   not read `.agents/work/`." Do not loop: its new comments go to Joan in step 6,
-   not to the Coder.
-6. **Finish.** Tell Joan the PR is ready for review, with the URL, the number of
-   rounds used, the tasks that ran, and anything left open, including the
-   re-check's comments. Do not merge or close.
+   not read `.agents/work/`." Do not loop: its new comments go to Joan in
+   step 6, not to the Coder.
+6. **Finish.** Add one line to "How it was checked" in the PR body (read it
+   with `gh pr view <n> --json body -q .body`, then write the whole body back
+   with `gh pr edit --body-file`, which replaces it): `Agent run:`, then the
+   Coder rounds, what the bug review script printed (or "not run"), and the
+   accepted findings per source, from the "By" columns of `review.md`. Then
+   tell Joan the PR is ready for review, with the URL, that line, and anything
+   left open, including the re-check's comments. Do not merge or close.
 
 After each step, add its line to `.agents/work/run.md`.

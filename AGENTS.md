@@ -77,8 +77,8 @@ allowed exception has an `eslint-disable-next-line` comment that says why,
 except the hero's `sm:`, which `eslint.config.js` allows in all of
 `HeroBlock.astro`. `build` runs the tests first and stops if one fails, so
 `preview`, `deploy` and CI run them too. A test is a `*.test.ts` file next to the module it tests and
-uses `bun:test`, typed by `@types/bun`. Those types apply to the whole project
-(`types` in `tsconfig.json`), so `check` also accepts `Bun`, `process` and `Buffer` in `src/worker.ts` and client
+uses `bun:test`. Its types, `@types/bun`, apply to the whole project, so
+`check` does not flag `Bun`, `process` or `Buffer` in `src/worker.ts` or client
 scripts, where they do not exist at runtime.
 CI (`.github/workflows/ci.yml`) runs the same checks on every pull request and
 on pushes to `main`, and the Bun version lives in `packageManager` in

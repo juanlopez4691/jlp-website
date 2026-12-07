@@ -6,7 +6,8 @@ code 2 blocks the call and shows the message to the agent. It acts on
 agent_type: a session started with `claude --agent <name>`, or that subagent.
 
 - senior-dev: only .agents/work/. The Coder worker changes the code.
-- designer: only the design repo and its worktrees (jlp-website-design*).
+- designer: only the design repo worktrees (jlp-website-design-*). The main
+  checkout stays on main.
 """
 import json
 import os
@@ -44,10 +45,10 @@ if agent == "senior-dev":
     )
 else:
     design = os.path.join(PROJECTS, "jlp-website-design")
-    if full.startswith(design + os.sep) or full.startswith(design + "-"):
+    if full.startswith(design + "-"):
         sys.exit(0)
     message = (
-        f"Blocked: the Designer only writes in the design repo (tried {path}). "
+        f"Blocked: the Designer only writes in a design repo worktree (tried {path}). "
         "Code changes are the Coder's, through the Senior Dev."
     )
 

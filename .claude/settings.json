@@ -25,6 +25,7 @@
       "Bash(gh pr diff:*)",
       "Bash(gh pr checks:*)",
       "Bash(gh pr create:*)",
+      "Bash(sh .agents/team/needs-bug-review.sh)",
       "Bash(gh pr comment:*)",
       "Bash(gh pr review:*)",
       "Bash(git status:*)",

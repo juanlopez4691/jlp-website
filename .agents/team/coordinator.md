@@ -100,17 +100,16 @@ resume after its last line instead of starting again.
    `.agents/team/pr-reviewer.md` and review PR #<number>. Do not read
    `.agents/work/`." End your turn until Orca wakes you, then release it.
 
-   Start the bug reviewer too, with its agent, model and effort, when the PR
-   does one of these:
-   - changes a `<script>`, `src/worker.ts`, `public/_headers`,
-     `astro.config.mjs` or anything in `src/libs/`;
-   - adds a block;
-   - changes more than 300 lines (`git diff --shortstat origin/main...HEAD`).
+   Run `sh .agents/team/needs-bug-review.sh`. If it prints anything, start the
+   bug reviewer too, with its agent, model and effort. It prints a line for a
+   change to `src/worker.ts`, `public/_headers`, `astro.config.mjs` or
+   `src/libs/`, a new block, a changed `.astro` file that has a `<script>`, and
+   more than 300 changed lines.
 
    Its task spec is: "You are the Bug reviewer. Read
    `.agents/team/bug-reviewer.md` and review PR #<number>. Do not read
-   `.agents/work/`." Write in the run log whether it ran, and which condition
-   started it.
+   `.agents/work/`." Write in the run log whether it ran, and what the script
+   printed.
 
 5. **Comments.** Do "4. PR comments" in `senior-dev.md`. Send the accepted ones
    to the Coder as one more round, then push.

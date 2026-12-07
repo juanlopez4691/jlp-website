@@ -1,5 +1,5 @@
 #!/bin/sh
-# .husky/pre-commit — Formats the staged files with Prettier.
+# .husky/pre-commit — Lints and formats the staged files (ESLint and Prettier).
 #
 # Runs lint-staged inside this checkout's app container, never on the host. The
 # check has to hold in the situation where most commits are made, so an

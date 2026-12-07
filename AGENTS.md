@@ -16,13 +16,9 @@ The design is the source of truth. Do not invent layout, sizes or copy.
   relative one, because worktrees can live elsewhere (Orca puts them in
   `~/orca/workspaces/`). Read `README.md`, `tokens.json`, `text-styles.md` and
   `components/<Name>/README.md` before building a component.
-- Penpot file: pages `00 Foundations`, `01 v1. Components`, `02 v1. Home`,
-  `03 Content`, `04 v2. Components` and `05 v2. Home`. V2 is the design to
-  build: its components are in the asset folder `V2`, and `05 v2. Home` is the
-  current Home. The V1 pages are kept for reference and for the components V2
-  reuses as they are.
-- Only the Designer (`.agents/team/designer.md`) changes the Penpot file.
-  Other agents ask it what the design says.
+- Penpot: V2 is the design to build, and `05 v2. Home` is the current Home.
+  Only the Designer (`.agents/team/designer.md`) changes the Penpot file. Other
+  agents ask it what the design says.
 - The design direction is "Color blocks".
 - Words matter: a full-width section of the page is a **block**, never a
   "band". Components are grouped as atoms (single elements), molecules (small
@@ -48,39 +44,24 @@ public/_headers   response headers, including the CSP
 ```
 
 The Home page is a list of block components, in the same order as `05 v2. Home`.
+Before changing a file under `src/`, read the `README.md` in its directory and
+in each directory above it, up to `src/`, if there is one: it holds rules for
+that area.
 
 ## Commands
 
-Prefer the Docker environment (see `README.md`); run scripts in the container:
+Run scripts in the Docker container (see `README.md`):
+`docker compose exec app bun run <script>`. Before reporting work as done, run
+`lint`, `format:check`, `check` (the Astro type check), `test` and `build`.
+`screenshots` shoots the Home blocks next to their Penpot exports, to compare a
+block with the design; it is not a check.
 
-```bash
-docker compose exec app bun run lint
-docker compose exec app bun run format:check
-docker compose exec app bun run check
-docker compose exec app bun run test
-docker compose exec app bun run build
-docker compose exec app bun run screenshots
-```
-
-`screenshots` shoots the Home blocks next to their Penpot exports, into
-`screenshots/index.html` (see `README.md`). It is not a check: run it to
-compare a block with the design.
-
-Without Docker: `bun install`, `bun run dev` (<http://localhost:4321>).
-
-Run `lint`, `format:check`, `check` (the Astro type check), `test` and `build`
-before reporting work as done. `lint` also checks the CSS and enforces the
-code rules a pattern can catch (`local/code-rules` in `eslint.config.js`). An
-allowed exception has an `eslint-disable-next-line` comment that says why,
-except the hero's `sm:`, which `eslint.config.js` allows in all of
-`HeroBlock.astro`. `build` runs the tests first and stops if one fails, so
-`preview`, `deploy` and CI run them too. A test is a `*.test.ts` file next to the module it tests and
-uses `bun:test`. Its types, `@types/bun`, apply to the whole project, so
-`check` does not flag `Bun`, `process` or `Buffer` in `src/worker.ts` or client
-scripts, where they do not exist at runtime.
-CI (`.github/workflows/ci.yml`) runs the same checks on every pull request and
-on pushes to `main`, and the Bun version lives in `packageManager` in
-`package.json` and the Dockerfile's `FROM`, which must match.
+`lint` also enforces the code rules a pattern can catch (`local/code-rules` in
+`eslint.config.js`). An allowed exception has an `eslint-disable-next-line`
+comment that says why; `HeroBlock.astro` may use `sm:` anywhere. A test is a
+`*.test.ts` file next to the module it tests and uses `bun:test`. `check` does
+not flag `Bun`, `process` or `Buffer` in `src/worker.ts` or client scripts,
+where they do not exist at runtime.
 
 ## Code rules
 
@@ -100,31 +81,17 @@ on pushes to `main`, and the Bun version lives in `packageManager` in
   scroll-driven animations but no triggers, and the variant also skips print.
   On a grid list, stagger the items with `reveal-stagger-2`, `-3` or `-4` (the
   column count at `lg`) on the list. Its `@keyframes` follow the rule above.
-  A slider is a scroll container, which `view()` would follow, so below `md`
-  it reveals once, on its wrapper, and its items use
-  `md:motion-safe:scroll-triggered:reveal`.
-  The process steps are played by the `<script>` in `HowBlock.astro` (Web
-  Animations API), not by CSS. `relay` on each `<li>` only hides the arrow
-  until the script draws it.
   Chrome triggers only the first of an element's animations, so give each
-  triggered animation its own element or pseudo-element.
-- **Hero claim.** The hero `h1` cycles through the sentences of its content
-  entry with a `<script>` in `HeroBlock.astro`; the frame logic is in
-  `src/libs/decode.ts`, tested in `decode.test.ts`. Each claim line is
-  `text-nowrap`, so the `h1` never changes height, and every line of a new
-  sentence must fit 296px at 56px (a 360px phone).
+  triggered animation its own element or pseudo-element. Sliders and the
+  process steps reveal differently: see `src/components/README.md`.
+- **Hero claim.** Each line of a claim sentence is `text-nowrap`, so it must
+  fit 296px at 56px (a 360px phone). See `src/components/README.md`.
 - **Smooth scrolling.** `<html>` has `motion-safe:scroll-smooth`, so in-page
   links glide only for users who allow motion. Keep it there, not on blocks.
 - **Sliders.** Below `md` a list can be a `Slider`: native scroll with scroll
-  snap, and a script only for the dots. Everything that makes it a slider
-  uses the `slider:` variant, which is below `md` and `screen` only, so print
-  keeps the block's own layout. Rows, break and item width (`--slide`) are
-  classes the block passes in `trackClass`. Two slides in view is the
-  `slide-half` utility, which reads the Slider's `--gap` (20px; a block may
-  set its own, as Experience does with 32px), under the block's break
-  (`slider:min-[620px]:slide-half` or `slider:min-[680px]:slide-half`). The stop logic is in
-  `src/libs/slider.ts`, tested in `slider.test.ts`. `Quote` also uses `slider:`,
-  to collapse a long quote below `md`.
+  snap, and a script only for the dots. Everything that makes it a slider uses
+  the `slider:` variant (below `md`, `screen` only, so print keeps the block's
+  own layout). Before building or changing one, read `src/components/README.md`.
 - **Page transitions.** Pages cross-fade with native cross-document view
   transitions: `@view-transition { navigation: auto; }` once in `global.css`,
   inside `@media (prefers-reduced-motion: no-preference)`, so users who prefer
@@ -190,45 +157,19 @@ on pushes to `main`, and the Bun version lives in `packageManager` in
   which Cloudflare injects: `script-src` allows
   `https://static.cloudflareinsights.com`, and `connect-src 'self'` lets it
   report to `/cdn-cgi/rum`.
-- **Long-form pages** (legal pages, later the blog) are the one exception to
-  copy living in `src/i18n/`: each is a Markdown file in
-  `src/content/pages/<lang>/<slug>.md`, rendered inside `Content` by
-  `src/pages/[lang]/[slug].astro`. The frontmatter has `title` and `updated`,
-  a `translationKey` shared by pages that translate each other (their
-  `alternate` links and the language switcher's target), and `noindex: true`
-  to keep a page out of search engines after launch, as the `content-test`
-  pages do. The h1 and the "last updated" line come from the frontmatter, so
-  the body starts at the first h2, or at an intro paragraph above it.
-  What Markdown cannot write (definition lists, table and figure captions, a
-  blockquote attribution) is raw HTML, and the Markdown plugins in `src/libs/`
-  do not see it: a raw table needs its own `.table-scroll` wrapper, a raw `pre`
-  its own `tabindex`, a raw external link its own `target`, `rel` and
-  `navigation.newTab` hint, and a raw heading its own unique id. Syntax
-  highlighting stays off for the CSP. Astro caches rendered content: after
-  changing a plugin, delete `.astro/data-store.json` and
-  `node_modules/.astro/data-store.json`.
+- **Long-form pages** (legal pages, later the blog) are Markdown files in
+  `src/content/pages/<lang>/<slug>.md`. Before changing them or the Markdown
+  plugins in `src/libs/`, read `src/content/pages/README.md`.
 - **Languages.** Spanish (default) and English, at `/es` and `/en`, with
   Astro's i18n routing; pages live in `src/pages/[lang]/`. Build links with
-  `getRelativeLocaleUrl` from `astro:i18n`. `src/worker.ts` answers `/` (a
-  redirect to the browser's language) and the 404 page's own paths, as its
-  comments explain. Any other missing path never reaches it: Cloudflare serves
-  the nearest `404.html` (`not_found_handling` in `wrangler.jsonc`), and both
-  404 pages render `src/layouts/NotFound.astro`.
-  Only site-wide copy lives in `src/i18n/es/` and `src/i18n/en/`, one file per
-  section (header, footer, navigation, language switcher, slider, quote, meta
-  and `contentPage`). Each `es/` file exports its shape as `<Name>Copy`
-  (`HeaderCopy`), and its `en/` counterpart is typed against it, so keys
-  cannot drift. `useTranslations(locale, section)` returns one section, and
-  the `copySections` map in `eslint.config.js` keeps each file to its own
-  section plus `navigation`.
-  Blocks hold no copy: each takes its content as props. Block and page copy
-  live in the page entries, `src/content/home/<lang>.yaml` and
-  `src/content/not-found/<lang>.yaml` (title, description and the ordered
-  blocks), read by `getHomePage(lang)` and `getNotFoundPage(lang)`. Each block
-  type has a strict Zod schema in `src/libs/blocks/`, so a missing, misspelled
-  or unknown field fails the build. An entry sets a block's `id` for its
-  anchor, and `arrow: false` to turn its arrow off. To add a language, follow
-  "Languages" in `README.md`.
+  `getRelativeLocaleUrl` from `astro:i18n`. Site-wide copy lives in
+  `src/i18n/<lang>/`, one file per section, read with
+  `useTranslations(locale, section)`. Blocks hold no copy: each takes its
+  content as props from the page entries, `src/content/home/<lang>.yaml` and
+  `src/content/not-found/<lang>.yaml`, where an entry sets a block's `id` for
+  its anchor and `arrow: false` to turn its arrow off. Long-form pages are the
+  one exception. "Languages" in `README.md` covers the rest, and how to add a
+  language.
 - **Comments.** Only where the code cannot explain itself, and then why, not
   what or how. In scripts and TypeScript, a comment inside code is `//` on
   each line, however many lines it takes. A doc comment on a declaration is

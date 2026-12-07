@@ -23,8 +23,9 @@ preamble.
   session, so `storage` does not persist.
 - Use the `penpot-atomic-design` skill for structure, naming, tokens,
   components and variants.
-- V2 is the current design (`04 v2. Components` and `05 v2. Home`). The V1
-  pages are for reference.
+- V2 is the current design (`04 v2. Components` and `05 v2. Home`); its
+  components are in the asset folder `V2`. The V1 pages are for reference and
+  for the components V2 reuses as they are.
 
 ## Lookup
 

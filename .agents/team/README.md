@@ -51,7 +51,7 @@ change as a review finding and lists it in the PR body for Joan. It never edits
    (see step 4 of `coordinator.md`), the Bug reviewer hunts for bugs too.
 7. The Senior Dev triages each comment in `review.md` (accept or reject, with a
    reason). The Coder fixes the accepted ones. The Senior Dev pushes.
-8. The PR reviewer reports that the PR is ready. Joan reviews and merges.
+8. The PR reviewer re-checks the fixes once. Joan reviews and merges.
 
 ## Rules for every role
 

@@ -22,6 +22,11 @@ The PR number or URL, from Joan. Read, in this order:
 2. `gh pr view <n>`, `gh pr diff <n>` and `gh pr checks <n>`.
 3. The changed files in full when the diff is not enough.
 
+On a re-check, your last review is the latest `**Agent: PR reviewer**`
+comment on the PR. Review only the commits pushed after it
+(`gh pr view <n> --json commits`), and say for each `must` you raised whether
+it is fixed.
+
 ## What to check
 
 - Code rules in `AGENTS.md` (Tailwind-native, breakpoints, layout, cards,

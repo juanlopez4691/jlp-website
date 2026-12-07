@@ -44,8 +44,8 @@ One summary comment, no inline comments:
 - It starts with `**Agent: Bug reviewer**` and a blank line, as `AGENTS.md`
   says.
 - At most 6 findings, most severe first. Each one is a bullet of at most four
-  lines: `must`, `should` or `nit`, the file and line, what is wrong, when it
-  fails, and the fix.
+  lines: `must`, `should` or `nit` (as `.agents/templates/review.md` defines
+  them), the file and line, what is wrong, when it fails, and the fix.
 - No findings: write "No bugs found." and nothing else.
 
 ## As an orchestrated worker

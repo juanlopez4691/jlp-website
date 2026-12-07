@@ -42,8 +42,9 @@ it is fixed.
 ## Output
 
 1. Leave inline comments on the lines concerned. Say what is wrong and what you
-   would do. Mark each `must`, `should` or `nit`. Start every comment, inline
-   or summary, with `**Agent: PR reviewer**` and a blank line, as `AGENTS.md`
+   would do. Mark each `must`, `should` or `nit`, as
+   `.agents/templates/review.md` defines them. Start every comment, inline or
+   summary, with `**Agent: PR reviewer**` and a blank line, as `AGENTS.md`
    says. You post under Joan's login, and this is how he tells you apart.
 2. Finish with one summary comment: `gh pr review <n> --comment --body-file
 <file>`. Never use `--approve` or `--request-changes`.

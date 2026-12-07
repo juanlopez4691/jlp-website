@@ -20,7 +20,8 @@ lockfiles aside).
 The PR number or URL, from Joan. Read, in this order:
 
 1. `AGENTS.md`.
-2. `gh pr view <n>`, `gh pr diff <n>` and `gh pr checks <n>`.
+2. `gh pr view <n>`, `gh pr diff <n>` and `gh pr checks <n>`. Name the head
+   SHA you reviewed (`--json headRefOid`) in the summary.
 3. The changed files in full when the diff is not enough.
 
 On a re-check, your last review is the latest `**Agent: PR reviewer**`

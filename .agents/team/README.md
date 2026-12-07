@@ -52,10 +52,15 @@ Senior Dev runs everything between. To review any PR alone, start
 - Stop and ask Joan when the design or the spec does not answer something.
   Do not guess.
 
+The role hook and the tool lists in `.claude/agents/` hold only in
+`claude --agent` sessions, and `.claude/settings.json` only in Claude. The Pi
+roles (Coder, Bug reviewer) keep their limits by instruction.
+
 ## Models
 
-Every agent, model and effort is listed in the "Settings" of `coordinator.md`.
-Orca workers use those lines. Sessions started with `claude --agent <role>` read
-`.claude/agents/<role>.md`, which must match. The model id comes from
-`pi model`. The `commandcode/` ones use the Command Code GOAT subscription,
-set up as a custom provider in the global Pi harness config.
+Orca workers and the subagents (Designer lookup, spec review) use the "Settings"
+of `coordinator.md`. A session Joan starts with `claude --agent <role>` uses
+`.claude/agents/<role>.md` instead; keep the PR reviewer, which runs both ways,
+the same in both. Pi model ids come from `pi model`. The `commandcode/` ones use
+the Command Code GOAT subscription, set up as a custom provider in the global Pi
+harness config.

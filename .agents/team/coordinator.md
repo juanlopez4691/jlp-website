@@ -11,8 +11,8 @@ unless Joan says "only the spec" or "only the backlog".
 
 ## Settings
 
-Change the agents, models and efforts here, nowhere else. Pass each worker its
-model with `--model` and its effort with `--effort`.
+Change the agents, models and efforts here. Pass each worker its model with
+`--model` and its effort with `--effort`.
 
 - Coder agent: `pi`
 - Coder model: `commandcode/deepseek/deepseek-v4.1-flash`
@@ -20,7 +20,13 @@ model with `--model` and its effort with `--effort`.
 - Reviewer model: `claude-sonnet-5-5`, effort `medium`
 - Bug reviewer agent: `pi`
 - Bug reviewer model: `commandcode/zai-org/GLM-5.3`, effort `high`
+- Designer lookup (Agent tool): model `sonnet`, effort `medium`
 - Review rounds: at most 3
+
+Orca starts each worker as a plain `claude` or `pi` session, so these lines are
+what the workers run. The `model` and `effort` in `.claude/agents/<role>.md`
+apply only to sessions Joan starts with `claude --agent <role>`. Change both in
+the same commit.
 
 ## Hard rules
 

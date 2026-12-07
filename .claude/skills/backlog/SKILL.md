@@ -8,8 +8,9 @@ allowed-tools: Read, Glob, Grep, Bash(gh issue:*), Bash(gh repo view:*)
 
 Follow these steps in order.
 
-1. **Read the sources.** Read the design repo as `AGENTS.md` says, at
-   `~/Projects/personal/jlp-website-design` (`README.md` and
+1. **Read the sources.** Run
+   `git -C ~/Projects/personal/jlp-website-design pull --ff-only` (if it fails,
+   stop and ask Joan), then read the design repo (`README.md` and
    `components/<Name>/README.md`), and take the blocks in the order of
    `home-layout.md`. Run
    `gh issue list --state all` so nothing is duplicated. If the design repo does

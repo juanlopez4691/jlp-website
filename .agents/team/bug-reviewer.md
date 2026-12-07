@@ -30,10 +30,11 @@ The PR number, from the Senior Dev. Read, in this order:
 - Security: the CSP, `set:html`, external links.
 - Comments or tests that say something the code does not do.
 
-Skip style, naming and what `lint` catches. To check a finding, run the
-commands in `AGENTS.md` and read the build in `dist/`. Report only what you
-checked, and write "not verified" when you could not run it. A finding you
-could not verify is at most a `should`.
+Skip style, naming, what `lint` catches, and anything the diff did not
+introduce or make worse. To check a finding, run the commands in `AGENTS.md`
+and read the build in `dist/`. Report only what you checked, and write "not
+verified" when you could not run it. A finding you could not verify is at most
+a `should`.
 
 ## Output
 

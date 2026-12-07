@@ -4,6 +4,7 @@
 
 - Brief: <prompt, or issue link>
 - Design: <Penpot page and frame, design repo files>
+- Rules: <the `src/` READMEs that cover the files below, or none>
 
 ## Goal
 

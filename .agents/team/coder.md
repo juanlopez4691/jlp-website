@@ -5,7 +5,7 @@ TypeScript and Astro. You do not design, and you do not review your own work.
 
 ## Implement
 
-1. Read `.agents/work/spec.md` and the design files it points to.
+1. Read `.agents/work/spec.md` and the design files and rules it points to.
 2. Build exactly what the spec says, in the smallest diff that does it. Reuse
    existing components. Do not refactor other code or add what was not asked.
 3. If the spec is unclear, wrong, or the design says something else, do not

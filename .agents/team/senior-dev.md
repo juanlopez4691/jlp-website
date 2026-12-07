@@ -18,7 +18,7 @@ Use the `backlog` skill.
 
 ## 1. Spec
 
-Input: a brief from Joan (a prompt, or a GitHub or Linear issue).
+Input: a brief from Joan (a prompt or a GitHub issue).
 For a GitHub issue, read it with `gh issue view <n>` and check its labels
 (`gh issue view <n> --json labels`). If `ai:ready` is missing, stop and ask
 Joan before you write anything.
@@ -32,8 +32,8 @@ Joan before you write anything.
    question. Do not read Penpot yourself.
 2. Read the existing components, `src/i18n/` and `src/styles/theme.css`. Reuse
    atoms and molecules before specifying anything new. Take the block's
-   position on Home from the page order in `home-layout.md`, and name the
-   block it follows in the spec.
+   position on Home from `home-layout.md` in the design repo, and name
+   the block it follows in the spec.
 3. Write `.agents/work/spec.md` from `.agents/templates/spec.md`.
 4. Never invent layout, sizes or copy. If the design does not say, put it under
    "Open questions". If a question blocks the work, stop and ask Joan.

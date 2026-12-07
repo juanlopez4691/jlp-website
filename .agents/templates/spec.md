@@ -17,7 +17,8 @@
 
 ## Component API
 
-<Props, slots, variants. Which i18n keys are added, in `es.ts` and `en.ts`.>
+<Props, slots, variants. Copy: block fields in `src/content/home/<lang>.yaml`,
+site-wide keys in `src/i18n/<lang>/`.>
 
 ## Layout
 

@@ -90,7 +90,7 @@ resume after its last line instead of starting again.
       look with `worker-show` and `worker-read`, then decide.
    5. After an accepted `worker_done`, run `worker-release`.
    6. Check that `.agents/work/handoff.md` exists and that the code changed
-      (`git diff main...HEAD --stat`). If not, the round failed.
+      (`git diff origin/main...HEAD --stat`). If not, the round failed.
    7. Review as "2. Review" in `senior-dev.md` says: run the checks yourself
       and write `.agents/work/review.md` with the `Verdict:` line.
    8. If the verdict is "approved", leave the loop. If it is "changes
@@ -124,7 +124,7 @@ resume after its last line instead of starting again.
    with `gh pr view <n> --json body -q .body`, then write the whole body back
    with `gh pr edit --body-file`, which replaces it): `Agent run:`, then the
    Coder rounds, what the bug review script printed (or "not run"), and the
-   accepted findings per source, from the "By" columns of `review.md`. Then
+   accepted findings per source (Senior Dev, PR reviewer, Bug reviewer). Then
    tell Joan the PR is ready for review, with the URL, that line, and anything
    left open, including the re-check's comments. Do not merge or close.
 

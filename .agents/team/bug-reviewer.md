@@ -47,7 +47,9 @@ One summary comment, no inline comments:
 - At most 6 findings, most severe first. Each one is a bullet of at most four
   lines: `must`, `should` or `nit` (as `.agents/templates/review.md` defines
   them), the file and line, what is wrong, when it fails, and the fix.
-- No findings: write "No bugs found." and nothing else.
+- It ends with one line: what you ran, and the changed files you read
+  (`N of M`, lockfiles aside).
+- No findings: "No bugs found." and that line.
 
 ## As an orchestrated worker
 

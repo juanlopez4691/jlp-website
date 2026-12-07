@@ -2,7 +2,7 @@
 
 Five roles, one worktree per PR (see "Workflow" in `AGENTS.md`). These files
 are the source of truth for each role. `.claude/agents/` only points at
-them. To run a whole issue with one command, see `coordinator.md`.
+them.
 
 | Role         | Harness                  | Start with                  | Job                    |
 | ------------ | ------------------------ | --------------------------- | ---------------------- |
@@ -39,19 +39,9 @@ change as a review finding and lists it in the PR body for Joan. It never edits
 
 ## Flow
 
-1. Joan creates the worktree and starts the Senior Dev with a brief (a prompt,
-   or a GitHub or Linear issue).
-2. The Senior Dev writes `spec.md`. Joan answers its open questions.
-3. The Coder implements: code, checks, commits, `handoff.md`.
-4. The Senior Dev reviews and writes `review.md`. If changes are requested, the
-   Coder fixes the findings. Repeat, at most 3 rounds, then Joan decides.
-5. When the review is approved and the checks pass, the Senior Dev pushes the
-   branch and opens a draft PR with `gh`.
-6. The PR reviewer reads the PR cold and comments on GitHub. On a complex PR
-   (see step 4 of `coordinator.md`), the Bug reviewer hunts for bugs too.
-7. The Senior Dev triages each comment in `review.md` (accept or reject, with a
-   reason). The Coder fixes the accepted ones. The Senior Dev pushes.
-8. The PR reviewer re-checks the fixes once. Joan reviews and merges.
+`coordinator.md` is the flow. Joan approves the spec and merges the PR; the
+Senior Dev runs everything between. To review any PR alone, start
+`claude --agent pr-reviewer` with its number.
 
 ## Rules for every role
 

@@ -262,7 +262,8 @@ on pushes to `main`, and the Bun version lives in `packageManager` in
 
 ## Workflow
 
-One feature or fix per worktree, one worktree per pull request.
+One feature or fix per worktree, one worktree per pull request. In the agent
+team, `.agents/team/` says which role does each step.
 
 1. **Worktree.** From the main checkout, unless you are already in a worktree
    that is not `main`:

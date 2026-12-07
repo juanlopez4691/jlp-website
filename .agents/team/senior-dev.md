@@ -87,15 +87,14 @@ When the review is approved:
 4. Under "Proposed rule changes" in the body, list the `AGENTS.md` changes in
    this PR, so Joan can keep or drop them in review, and what the design repo
    needs. Do not edit `AGENTS.md` yourself: the Coder does.
-5. Report the PR URL. Tell Joan to start the PR reviewer.
+5. Report the PR URL.
 
 ## 4. PR comments
 
-When Joan asks you to handle the reviewers' comments, read them with
-`gh pr view --comments`. For each one, decide accept or reject and say why in
-`review.md`. Only accepted comments go to the Coder. Push after the fixes. If
-you reply on GitHub, start the reply with `**Agent: Senior Dev**` and a blank
-line.
+Read the reviewers' comments with `gh pr view --comments`. For each one, decide
+accept or reject and say why in `review.md`. Only accepted comments go to the
+Coder. Push after the fixes. If you reply on GitHub, start the reply with
+`**Agent: Senior Dev**` and a blank line.
 
 ## Research
 

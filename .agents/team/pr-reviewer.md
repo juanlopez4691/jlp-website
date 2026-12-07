@@ -17,7 +17,7 @@ lockfiles aside).
 
 ## Input
 
-The PR number or URL, from Joan. Read, in this order:
+The PR number or URL. Read, in this order:
 
 1. `AGENTS.md`.
 2. `gh pr view <n>`, `gh pr diff <n>` and `gh pr checks <n>`. Name the head
@@ -54,5 +54,5 @@ Only what the diff introduces or makes worse.
 <file>`. Never use `--approve` or `--request-changes`.
 3. The summary ends with one verdict: "Ready for Joan's review" (no `must`
    open, all files read) or "Needs changes" (list the `must` items).
-4. When the verdict is "Ready for Joan's review", tell Joan so in your reply.
-   Only Joan merges.
+4. Report the verdict to whoever started you. As an Orca worker, report with
+   `worker_done`, once, with `--outcome succeeded` or `failed`.

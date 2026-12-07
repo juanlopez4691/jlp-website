@@ -351,10 +351,13 @@ instructions. [commitlint](https://commitlint.js.org/) checks every message.
 Issues are worked by a small team of agents, coordinated through
 [Orca](https://www.onorca.dev/):
 
-- **Senior Dev** (Claude Code) writes the spec, reviews the work and opens a
-  draft pull request.
-- **Coder** (OpenCode) implements the spec and commits.
+- **Senior Dev** (Claude Code) writes the spec, checks the work against it and
+  opens a draft pull request.
+- **Coder** (Pi) implements the spec and commits.
 - **PR reviewer** (Claude Code) reviews the pull request cold.
+- **Bug reviewer** (Pi) hunts for bugs in risky pull requests.
+- **Designer** (Claude Code) answers what the design says and makes the design
+  changes in Penpot.
 
 Joan approves the spec and merges the pull request. Roles, work files and the
 full flow are in [`.agents/team/README.md`](./.agents/team/README.md).

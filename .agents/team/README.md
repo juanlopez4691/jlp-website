@@ -63,4 +63,4 @@ of `coordinator.md`. A session Joan starts with `claude --agent <role>` uses
 `.claude/agents/<role>.md` instead; keep the PR reviewer, which runs both ways,
 the same in both. Pi model ids come from `pi model`. The `commandcode/` ones use
 the Command Code GOAT subscription, set up as a custom provider in the global Pi
-harness config.
+harness config. `bug-gate.sh` calls Jev with `CMD_API_KEY` from the shell profile.

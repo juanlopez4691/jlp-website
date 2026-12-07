@@ -23,6 +23,7 @@ Change the agents, models and efforts here. Pass each worker its model with
 - Designer lookup (Agent tool): model `sonnet`, effort `medium`
 - Spec review (Agent tool, `spec-reviewer`): model `sonnet`, effort
   `medium`
+- Bug gate threshold: 0.5
 - Review rounds: at most 3
 
 ## Hard rules
@@ -107,10 +108,13 @@ resume after its last line instead of starting again.
    `src/libs/`, a new block, a changed `.astro` file that has a `<script>`, and
    more than 300 changed lines.
 
+   If it prints nothing, run `sh .agents/team/bug-gate.sh`. If its score is at
+   or above the bug gate threshold, start the bug reviewer too.
+
    Its task spec is: "You are the Bug reviewer. Read
    `.agents/team/bug-reviewer.md` and review PR #<number>. Do not read
-   `.agents/work/`." Write in the run log whether it ran, and what the script
-   printed.
+   `.agents/work/`." Write in the run log whether it ran, what the script
+   printed, and the gate score.
 
 5. **Comments.** Do "4. PR comments" in `senior-dev.md`. Send the accepted ones
    to the Coder as one more round (not counted in the 3), then push. If you
@@ -121,9 +125,10 @@ resume after its last line instead of starting again.
 6. **Finish.** Add one line to "How it was checked" in the PR body (read it
    with `gh pr view <n> --json body -q .body`, then write the whole body back
    with `gh pr edit --body-file`, which replaces it): `Agent run:`, then the
-   Coder rounds, what the bug review script printed (or "not run"), and the
-   accepted findings per source (Senior Dev, PR reviewer, Bug reviewer). Then
-   tell Joan the PR is ready for review, with the URL, that line, and anything
-   left open, including the re-check's comments. Do not merge or close.
+   Coder rounds, what the bug review script printed and the gate score (or
+   "not run"), and the accepted findings per source (Senior Dev, PR reviewer,
+   Bug reviewer). Then tell Joan the PR is ready for review, with the URL, that
+   line, and anything left open, including the re-check's comments. Do not
+   merge or close.
 
 After each step, add its line to `.agents/work/run.md`.

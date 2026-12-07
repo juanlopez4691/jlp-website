@@ -69,9 +69,13 @@ const copyRule = (section) => {
 const forbidden = {
   "2xl": [/(^|[\s:-])2xl:/, "Breakpoints: 2xl is not used."],
   sm: [/(^|[\s:-])sm:/, "Breakpoints: sm is only for the hero."],
+  breakpoint: [
+    /(?<![\w-])(?!(?<=slider:)min-\[(620|680)px\]:)(min|max)-\[[^\]]*\]:|\[@media/,
+    "Breakpoints: the only arbitrary breakpoints are slider:min-[620px] and slider:min-[680px].",
+  ],
   clamp: [/clamp\(/i, "Breakpoints: no fluid scaling, so no clamp()."],
   shadow: [
-    /(^|[\s:!-])(shadow|ring)(-|!)|[:-](shadow|ring)(\s|$)/,
+    /(^|[\s:!-])(shadow|ring)([-!\s(:/]|$)/,
     "Colors and fonts: the only shadow is the pinned header's, and focus is an outline, not a ring.",
   ],
   gradient: [
@@ -96,9 +100,9 @@ const codeRules = {
   },
   create(context) {
     const allowed = context.options[0] ?? []
-    const check = (node, text) => {
+    const check = (node, value) => {
       for (const [name, [pattern, message]] of Object.entries(forbidden)) {
-        if (!allowed.includes(name) && pattern.test(text)) {
+        if (!allowed.includes(name) && pattern.test(value)) {
           context.report({ node, message: `${message} See AGENTS.md.` })
         }
       }
@@ -119,7 +123,7 @@ const codeRules = {
         node.prelude && check(node, text(node.prelude)),
       JSXAttribute: (node) => {
         const name = text(node.name)
-        if (name === "style" || name === "is:inline") {
+        if (["style", "is:inline", "define:vars"].includes(name)) {
           context.report({
             node,
             message: `CSP: ${name} puts inline code in the page, which the policy blocks. See AGENTS.md.`,
@@ -161,6 +165,7 @@ export default defineConfig([
   })),
   {
     files: ["src/**/*.{ts,astro}"],
+    // Copy, not classes: its plain words would read as classes.
     ignores: ["src/i18n/**"],
     plugins: { local },
     rules: { "local/code-rules": "error" },

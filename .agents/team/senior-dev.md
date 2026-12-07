@@ -46,10 +46,14 @@ breakpoint.
 
 Input: `.agents/work/handoff.md` and the branch.
 
-1. Read `spec.md`, `handoff.md` and `git diff main...HEAD`.
+1. Read `spec.md`, `handoff.md` and `git diff origin/main...HEAD`.
 2. Run the checks from `AGENTS.md` yourself. Do not trust the handoff.
-3. Review against the spec, then against the code rules in `AGENTS.md`, then
-   for:
+3. Run the `code-review` skill with the Skill tool, with `origin/main` as the
+   fixed point. Tell it the spec is `.agents/work/spec.md` and that there is no
+   issue tracker. It reviews the diff against the spec and against `AGENTS.md`,
+   each in a fresh subagent, so the review does not lean on what you planned.
+   Its code smells are judgment calls: keep one only if `AGENTS.md` agrees.
+4. Then review what it does not cover:
    - KISS: is it the simplest thing that meets the spec?
    - DRY: is there an existing component or helper it should use?
    - Robustness: long or empty text, missing props, both languages, all four
@@ -57,7 +61,7 @@ Input: `.agents/work/handoff.md` and the branch.
    - Security: nothing that breaks the CSP (no inline `<style>` or `<script>`,
      no external hosts), no unescaped HTML (`set:html`) without a reason.
    - Accessibility and clarity of the code.
-4. Write `.agents/work/review.md` from `.agents/templates/review.md`. Each
+5. Write `.agents/work/review.md` from `.agents/templates/review.md`. Each
    finding says what is wrong, where, and the exact change you want. Mark each
    `must`, `should` or `nit`. Do not fix the code yourself.
    - When the work shows a rule that should outlive the PR (a convention, an
@@ -65,7 +69,7 @@ Input: `.agents/work/handoff.md` and the branch.
      text for `AGENTS.md`, so the Coder commits it in this PR.
    - When the design repo needs a change, do not ask the Coder. List it for
      Joan, who starts the Designer.
-5. Approve only when every acceptance criterion is met and no `must` is open.
+6. Approve only when every acceptance criterion is met and no `must` is open.
    After 3 rounds, stop and tell Joan what is still open.
 
 ## 3. Pull request

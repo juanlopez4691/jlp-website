@@ -25,11 +25,6 @@ Change the agents, models and efforts here. Pass each worker its model with
   `medium`
 - Review rounds: at most 3
 
-Orca starts each worker as a plain `claude` or `pi` session, so these lines are
-what the workers run. The `model` and `effort` in `.claude/agents/<role>.md`
-apply only to sessions Joan starts with `claude --agent <role>`. Change both in
-the same commit.
-
 ## Hard rules
 
 - Only a Coder worker changes the code. You write in `.agents/work/` and
@@ -57,7 +52,8 @@ resume after its last line instead of starting again.
 
 ## Before you start
 
-1. The issue has the `ai:ready` label. If not, stop and ask Joan.
+1. The issue has the `ai:ready` label, which only Joan adds. If not, stop
+   and ask Joan.
 2. You are in a worktree, not on `main`.
 3. The branch contains `origin/main`: run `git fetch origin` and
    `git merge-base --is-ancestor origin/main HEAD`. If it fails, stop and
@@ -117,11 +113,11 @@ resume after its last line instead of starting again.
    printed.
 
 5. **Comments.** Do "4. PR comments" in `senior-dev.md`. Send the accepted ones
-   to the Coder as one more round, then push. If you pushed fixes, start the PR
-   reviewer once more, as in step 4, with the task spec: "You are the PR
-   reviewer. Read `.agents/team/pr-reviewer.md` and re-check PR #<number>. Do
-   not read `.agents/work/`." Do not loop: its new comments go to Joan in
-   step 6, not to the Coder.
+   to the Coder as one more round (not counted in the 3), then push. If you
+   pushed fixes, start the PR reviewer once more, as in step 4, with the task
+   spec: "You are the PR reviewer. Read `.agents/team/pr-reviewer.md` and
+   re-check PR #<number>. Do not read `.agents/work/`." Do not loop: its new
+   comments go to Joan in step 6, not to the Coder.
 6. **Finish.** Add one line to "How it was checked" in the PR body (read it
    with `gh pr view <n> --json body -q .body`, then write the whole body back
    with `gh pr edit --body-file`, which replaces it): `Agent run:`, then the

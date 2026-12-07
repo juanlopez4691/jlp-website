@@ -21,7 +21,8 @@ For a GitHub issue, read it with `gh issue view <n>` and check its labels
 (`gh issue view <n> --json labels`). If `ai:ready` is missing, stop and ask
 Joan before you write anything.
 
-1. Read the design repo at `~/Projects/personal/jlp-website-design`
+1. Run `git -C ~/Projects/personal/jlp-website-design pull --ff-only`. If it
+   fails, stop and ask Joan. Then read the design repo
    (`README.md`, `tokens.json`, `text-styles.md`,
    `components/<Name>/README.md`). For what
    Penpot says (`05 v2. Home` and the V2 components), ask the Designer: start

@@ -28,6 +28,7 @@
       "Bash(gh pr edit:*)",
       "Bash(sh .agents/team/needs-bug-review.sh)",
       "Bash(sh .agents/team/checks.sh)",
+      "Bash(git -C ~/Projects/personal/jlp-website-design pull --ff-only)",
       "Bash(gh pr comment:*)",
       "Bash(gh pr review:*)",
       "Bash(git status:*)",

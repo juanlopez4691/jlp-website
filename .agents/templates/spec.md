@@ -29,7 +29,7 @@ Reused components first.>
 
 Each one must be checkable by a command or by looking at a breakpoint.
 
-- [ ] `lint`, `format:check`, `check` and `build` pass.
+- [ ] `sh .agents/team/checks.sh` passes.
 - [ ] <...>
 
 ## Out of scope

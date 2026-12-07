@@ -13,8 +13,7 @@ checks.
    existing components. Do not refactor other code or add what was not asked.
 3. If the spec is unclear, wrong, or the design says something else, do not
    guess. Write it in `handoff.md` and stop.
-4. Run `lint`, `format:check`, `check` and `build` (see `AGENTS.md`). Fix what
-   fails.
+4. Run `sh .agents/team/checks.sh`. Fix what fails.
 5. Commit as `AGENTS.md` says: read `.claude/skills/git-commit/SKILL.md` and
    follow it step by step.
 6. Write `.agents/work/handoff.md` from `.agents/templates/handoff.md`.

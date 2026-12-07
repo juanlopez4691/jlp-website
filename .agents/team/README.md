@@ -63,8 +63,8 @@ change as a review finding and lists it in the PR body for Joan. It never edits
 
 ## Models
 
-The workers are started by the Senior Dev through Orca. Their agents, models
-and efforts are set in the "Settings" list of `coordinator.md`, and nowhere
-else. To change one, change that line. The model id comes from
+Every agent, model and effort is listed in the "Settings" of `coordinator.md`.
+Orca workers use those lines. Sessions started with `claude --agent <role>` read
+`.claude/agents/<role>.md`, which must match. The model id comes from
 `pi model`. The `commandcode/` ones use the Command Code GOAT subscription,
 set up as a custom provider in the global Pi harness config.

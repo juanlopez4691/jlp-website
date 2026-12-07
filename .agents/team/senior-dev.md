@@ -27,8 +27,9 @@ Joan before you write anything.
    (`README.md`, `tokens.json`, `text-styles.md`,
    `components/<Name>/README.md`). For what
    Penpot says (`05 v2. Home` and the V2 components), ask the Designer: start
-   it with the Agent tool (`subagent_type: designer`, `model: sonnet`,
-   `effort: medium`) and a lookup question. Do not read Penpot yourself.
+   it with the Agent tool (`subagent_type: designer`, with the model and effort
+   of "Designer lookup" in the Settings of `coordinator.md`) and a lookup
+   question. Do not read Penpot yourself.
 2. Read the existing components, `src/i18n/` and `src/styles/theme.css`. Reuse
    atoms and molecules before specifying anything new. Take the block's
    position on Home from the page order in `home-layout.md`, and name the

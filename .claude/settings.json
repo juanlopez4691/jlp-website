@@ -27,6 +27,7 @@
       "Bash(gh pr create:*)",
       "Bash(gh pr edit:*)",
       "Bash(sh .agents/team/needs-bug-review.sh)",
+      "Bash(sh .agents/team/bug-gate.sh)",
       "Bash(sh .agents/team/checks.sh)",
       "Bash(git -C ~/Projects/personal/jlp-website-design pull --ff-only)",
       "Bash(gh pr comment:*)",

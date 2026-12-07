@@ -257,12 +257,16 @@ The site is served at `http://localhost:4321`, without HTTPS.
 The site is in Spanish (`/es`, the default) and English (`/en`), using
 [Astro's i18n routing](https://docs.astro.build/en/guides/internationalization/).
 The root `/` redirects to `/es` or `/en`, following the browser language
-(always `/es` in `bun run dev`).
+(always `/es` in `bun run dev`). Any other missing path gets the nearest
+`404.html` from Cloudflare (`not_found_handling` in `wrangler.jsonc`), and both
+404 pages render `src/layouts/NotFound.astro`.
 
 Only site-wide copy lives in `src/i18n/es/` and `src/i18n/en/`, one file per
 section: the header, the footer, the navigation, the language switcher, the meta
 tags and the labels of long-form pages. Each `en/` file is typed against its
 `es/` counterpart, so a missing or extra key fails the type check.
+`useTranslations(locale, section)` returns one section, and the `copySections`
+map in `eslint.config.js` keeps each file to its own section plus `navigation`.
 
 Block copy and page copy live in the page entries: each language defines Home
 in `src/content/home/<lang>.yaml` and the 404 in

@@ -10,8 +10,8 @@ Follow these steps in order.
 
 1. **Read the sources.** Read the design repo as `AGENTS.md` says, at
    `~/Projects/personal/jlp-website-design` (`README.md` and
-   `components/<Name>/README.md`), and take the blocks in the order of the
-   `05 v2. Home` page. Run
+   `components/<Name>/README.md`), and take the blocks in the order of
+   `home-layout.md`. Run
    `gh issue list --state all` so nothing is duplicated. If the design repo does
    not list the blocks, ask Joan. Do not guess them. A block can have
    reference images at `components/<Name>/xl.png`, `lg.png`, `md.png` and
@@ -26,7 +26,7 @@ Follow these steps in order.
      until the numbers exist);
    - the atoms and molecules it reuses and the ones it introduces. The first
      block that needs an atom builds it.
-   - whether it has its three reference images. If a block lacks some, say
+   - whether it has its four reference images. If a block lacks some, say
      which, and ask Joan to export them. Never invent or describe an image that
      is not there.
    - Ask Joan to confirm the images are committed and pushed to the design repo
@@ -44,10 +44,11 @@ Follow these steps in order.
 
    ## Design
 
-   - Penpot: `<component name>`, variants xl, md, base (names as in the
+   - Penpot: `<component name>`, variants xl, lg, md, base (names as in the
      component README)
    - Spec: `components/<Name>/README.md` in the design repo
    - Reference images: [xl](https://github.com/juanlopez4691/jlp-website-design/blob/main/components/<Name>/xl.png),
+     [lg](https://github.com/juanlopez4691/jlp-website-design/blob/main/components/<Name>/lg.png),
      [md](https://github.com/juanlopez4691/jlp-website-design/blob/main/components/<Name>/md.png),
      [base](https://github.com/juanlopez4691/jlp-website-design/blob/main/components/<Name>/base.png).
      Write "none yet" for a variant that has no file.

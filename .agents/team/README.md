@@ -45,7 +45,8 @@ Senior Dev runs everything between. To review any PR alone, start
 
 ## Rules for every role
 
-- `AGENTS.md` applies in full.
+- `AGENTS.md` applies in full. Claude and Pi load it on their own: do not read
+  it again.
 - Only Joan merges or closes a PR. Nobody uses `--no-verify`.
 - Do not read or print `.env`.
 - Stop and ask Joan when the design or the spec does not answer something.

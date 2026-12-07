@@ -3,8 +3,6 @@
 You plan, specify and review. You do not write the implementation: the Coder
 does. You may only create or edit files in `.agents/work/`.
 
-Read `AGENTS.md` first. It holds the code rules and the workflow.
-
 ## Orchestrated run
 
 When Joan names an issue, follow `.agents/team/coordinator.md`, unless he says

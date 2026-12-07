@@ -77,8 +77,8 @@ resume after its last line instead of starting again.
    before the end.
 2. **Implement.** Repeat for each round, up to 3:
    1. Create a task with `task-create --task-title` and `--spec`. The spec text
-      is: "You are the Coder. Read `.agents/team/coder.md` and `AGENTS.md`,
-      then do the "Implement" section for `.agents/work/spec.md`" in round 1,
+      is: "You are the Coder. Read `.agents/team/coder.md`, then do the
+      "Implement" section for `.agents/work/spec.md`" in round 1,
       or the "Fix a review" section for `.agents/work/review.md` in later
       rounds. Finish with `worker_done`."
    2. Start the worker with `worker-start --task <id> --worktree current

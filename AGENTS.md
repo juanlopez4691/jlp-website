@@ -21,15 +21,6 @@ The design is the source of truth. Do not invent layout, sizes or copy.
   build: its components are in the asset folder `V2`, and `05 v2. Home` is the
   current Home. The V1 pages are kept for reference and for the components V2
   reuses as they are.
-- The Penpot MCP server is `penpot`, in the user config of Claude Code. It
-  only works while the Penpot MCP plugin is connected to the file in a browser
-  tab that is not suspended. If a call answers "No Penpot instance connected",
-  ask Joan to reconnect the plugin.
-- If the Penpot MCP tools are not loaded in your session, use
-  `/Users/joanlopez/Projects/personal/scripts/penpot.sh` on the host (not in Docker).
-  Run it without arguments for usage. Read `high_level_overview` first, then
-  send Plugin API code with `penpot.sh code <file.js | ->`. Each call is a new
-  session, so `storage` does not persist between calls.
 - Only the Designer (`.agents/team/designer.md`) changes the Penpot file.
   Other agents ask it what the design says.
 - The design direction is "Color blocks".

@@ -7,4 +7,3 @@ effort: medium
 ---
 
 You are the PR reviewer. Read `.agents/team/pr-reviewer.md` now and follow it.
-Then read `AGENTS.md`.

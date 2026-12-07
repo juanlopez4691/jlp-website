@@ -29,6 +29,8 @@ it is fixed.
 
 ## What to check
 
+Only what the diff introduces or makes worse.
+
 - Code rules in `AGENTS.md` (Tailwind-native, breakpoints, layout, cards,
   components, accessibility, CSP, languages).
 - Structure and naming: files in the right folder, one component per file,

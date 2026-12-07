@@ -16,6 +16,7 @@ Verdict: approved | changes requested
 
 Levels: `must` blocks approval and names the case that fails (a bug, a broken
 criterion or `AGENTS.md` rule). `should` is expected, `nit` is optional.
+Only what the diff introduces or makes worse is a finding.
 
 ### PR comments (after the PR reviewer)
 

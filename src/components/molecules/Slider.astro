@@ -160,16 +160,25 @@ const tones = {
   }
 
   const render = (slider: Slider) => {
+    const focused = slider.buttons.findIndex(
+      (b) => b === document.activeElement
+    )
     const stops = stopsOf(slider)
     const rebuilt = stops.length !== slider.stops.length
     slider.stops = stops
     // From md up the track does not scroll, so this also covers the grid.
     const scrolls = stops.length > 1
     slider.dots.hidden = !scrolls
-    if (scrolls) slider.track.tabIndex = 0
-    else slider.track.removeAttribute("tabindex")
-    // Rebuilt only when the count changes, so a focused dot keeps its focus.
+    // From md up the track is no tab stop, but it still takes focus from here.
+    slider.track.tabIndex = scrolls ? 0 : -1
+    // The rebuilt buttons replace the focused dot, so focus is restored below.
     if (rebuilt) buildDots(slider)
+    if (rebuilt && focused >= 0) {
+      const target = scrolls
+        ? slider.buttons[Math.min(focused, slider.buttons.length - 1)]
+        : slider.track
+      target?.focus({ preventScroll: true })
+    }
     sync(slider)
   }
 

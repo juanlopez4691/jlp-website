@@ -130,6 +130,7 @@ const tones = {
       if (index === current) button.setAttribute("aria-current", "true")
       else button.removeAttribute("aria-current")
     })
+    return current
   }
 
   const goTo = (slider: Slider, index: number) => {
@@ -160,17 +161,21 @@ const tones = {
   }
 
   const render = (slider: Slider) => {
+    const focused = slider.dots.contains(document.activeElement)
     const stops = stopsOf(slider)
     const rebuilt = stops.length !== slider.stops.length
     slider.stops = stops
     // From md up the track does not scroll, so this also covers the grid.
     const scrolls = stops.length > 1
     slider.dots.hidden = !scrolls
-    if (scrolls) slider.track.tabIndex = 0
-    else slider.track.removeAttribute("tabindex")
+    // -1 lets the script hand it focus when the dots go away.
+    slider.track.tabIndex = scrolls ? 0 : -1
     // Rebuilt only when the count changes, so a focused dot keeps its focus.
     if (rebuilt) buildDots(slider)
-    sync(slider)
+    const current = sync(slider)
+    // A rebuild removes the focused dot, which would drop focus to the body.
+    if (rebuilt && focused)
+      (scrolls ? slider.buttons[current] : slider.track)?.focus()
   }
 
   const observer = new ResizeObserver(() => sliders.forEach(render))

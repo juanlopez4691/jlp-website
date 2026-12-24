@@ -120,7 +120,8 @@ docker compose exec app bun run lint
 the container only publishes the dev server's port, so run both with Bun on your
 machine (see Option B). Run `bun install` there first. Wrangler does not work in
 the container either: `node` there is a symlink to Bun, and under Bun it answers
-503 to every request.
+503 to every request. These two scripts are the only ones that need Node on your
+machine: `.node-version` sets the version, and fnm reads it.
 
 `screenshots` writes `screenshots/index.html`: each Home block in English at
 390, 768, 1024 and 1280 wide, next to its Penpot export from the design repo.

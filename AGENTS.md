@@ -12,7 +12,7 @@ Bun, served as static assets from Cloudflare Workers.
 
 The design is the source of truth. Do not invent layout, sizes or copy.
 
-- Design repo: `~/Projects/personal/jlp-website-design`. Use this path, not a
+- Design repo: `~/Projects/personal/lojopez/website/design`. Use this path, not a
   relative one, because worktrees can live elsewhere (Orca puts them in
   `~/orca/workspaces/`). Read `README.md`, `tokens.json`, `text-styles.md` and
   `components/<Name>/README.md` before building a component.

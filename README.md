@@ -126,8 +126,8 @@ the container either: `node` there is a symlink to Bun, and under Bun it answers
 390, 768, 1024 and 1280 wide, next to its Penpot export from the design repo.
 Name blocks to shoot only those, as in
 `docker compose exec app bun run screenshots work how`. It needs the dev server
-running and the design repo at `~/Projects/personal/jlp-website-design`, which
-`compose.yaml` mounts read-only at `/design`.
+running and the design repo at `~/Projects/personal/lojopez/website/design`,
+which `compose.yaml` mounts read-only at `/design`.
 
 GitHub Actions runs these checks too: `.github/workflows/ci.yml` runs `lint`,
 `format:check`, `check` and `build` on every pull request to `main` and every

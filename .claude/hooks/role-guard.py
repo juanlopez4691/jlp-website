@@ -6,15 +6,17 @@ code 2 blocks the call and shows the message to the agent. It acts on
 agent_type: a session started with `claude --agent <name>`, or that subagent.
 
 - senior-dev: only .agents/work/. The Coder worker changes the code.
-- designer: only the design repo worktrees (jlp-website-design-*). The main
-  checkout stays on main.
+- designer: only the design repo worktrees (design-*, next to the main
+  checkout). The main checkout stays on main.
 """
 import json
 import os
 import sys
 
 ALLOWED_TEMP = ("/tmp/", "/private/tmp/", "/var/folders/", "/private/var/folders/")
-PROJECTS = os.path.realpath(os.path.expanduser("~/Projects/personal"))
+DESIGN = os.path.realpath(
+    os.path.expanduser("~/Projects/personal/lojopez/website/design")
+)
 
 try:
     data = json.load(sys.stdin)
@@ -44,8 +46,7 @@ if agent == "senior-dev":
         "Implementation is done by the Coder worker. Write a task for it instead."
     )
 else:
-    design = os.path.join(PROJECTS, "jlp-website-design")
-    if full.startswith(design + "-"):
+    if full.startswith(DESIGN + "-"):
         sys.exit(0)
     message = (
         f"Blocked: the Designer only writes in a design repo worktree (tried {path}). "

@@ -25,7 +25,7 @@ Joan before you write anything.
    If it fails, stop and ask Joan. Then read the design repo
    (`README.md`, `tokens.json`, `text-styles.md`,
    `components/<Name>/README.md`). For what
-   Penpot says (`05 v2. Home` and the V2 components), ask the Designer: start
+   Penpot says (`07 v3. Home` and the V3 components), ask the Designer: start
    it with the Agent tool (`subagent_type: designer`, with the model and effort
    of "Designer lookup" in the Settings of `coordinator.md`) and a lookup
    question. Do not read Penpot yourself.

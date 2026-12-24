@@ -16,7 +16,7 @@ The design is the source of truth. Do not invent layout, sizes or copy.
   relative one, because worktrees can live elsewhere (Orca puts them in
   `~/orca/workspaces/`). Read `README.md`, `tokens.json`, `text-styles.md` and
   `components/<Name>/README.md` before building a component.
-- Penpot: V2 is the design to build, and `05 v2. Home` is the current Home.
+- Penpot: V3 is the design to build, and `07 v3. Home` is the current Home.
   Only the Designer (`.agents/team/designer.md`) changes the Penpot file. Other
   agents ask it what the design says.
 - The design direction is "Color blocks".
@@ -43,7 +43,7 @@ src/
 public/_headers   response headers, including the CSP
 ```
 
-The Home page is a list of block components, in the same order as `05 v2. Home`.
+The Home page is a list of block components, in the same order as `07 v3. Home`.
 Before changing a file under `src/`, read the `README.md` in its directory and
 in each directory above it, up to `src/`, if there is one: it holds rules for
 that area.

@@ -23,16 +23,16 @@ preamble.
   session, so `storage` does not persist.
 - Use the `penpot-atomic-design` skill for structure, naming, tokens,
   components and variants.
-- V2 is the current design (`04 v2. Components` and `05 v2. Home`); its
-  components are in the asset folder `V2`. The V1 pages are for reference and
-  for the components V2 reuses as they are.
+- V3 is the current design (`06 v3. Components` and `07 v3. Home`); its
+  components are in the asset folder `V3`. The V1 and V2 pages are for
+  reference and for the components V3 reuses as they are.
 
 ## Lookup
 
 The Senior Dev starts you as a subagent and asks what the design says. Change
 nothing, in Penpot or on disk.
 
-- Answer with the values only, per breakpoint (base, md, lg, xl): sizes,
+- Answer with the values only, per breakpoint (base, md, lg, xl, 2xl): sizes,
   spacing, colors and tokens, type, copy, and the component and variant used.
 - Name the page, board and layer each value comes from.
 - If Penpot and the design repo disagree, say so. Penpot wins.
@@ -58,8 +58,8 @@ Joan asks for a design change, in a session started with
 5. **Update the design repo** in its own worktree (below): the component
    `README.md` files, `text-styles.md` when a text style changes, `tokens.json`
    when a token changes (run `scripts/export-tokens.js`, never edit it by hand),
-   and the `xl`, `lg`, `md` and `base` PNG exports of each changed block, at
-   1280, 1024, 768 and 390 wide.
+   and the `2xl`, `xl`, `lg`, `md` and `base` PNG exports of each changed
+   block, at 1536, 1280, 1024, 768 and 390 wide.
 6. **Open a draft PR** in the design repo. The body says what changed in
    Penpot, the version label to restore, what changed in the repo, and the open
    questions. Report its URL.

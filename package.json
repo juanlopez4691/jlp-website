@@ -29,12 +29,12 @@
     "*.{tsx,js,mjs,cjs,json,md,yaml,yml}": "prettier --write"
   },
   "dependencies": {
-    "@astrojs/markdown-satteri": "^0.5.0",
+    "@astrojs/markdown-satteri": "^0.5.1",
     "@fontsource-variable/familjen-grotesk": "^5.3.0",
     "@fontsource-variable/figtree": "^5.3.0",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.5.2",
-    "satteri": "^0.11.7",
+    "astro": "^7.5.3",
+    "satteri": "^0.12.0",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
@@ -43,22 +43,22 @@
     "@commitlint/config-conventional": "^21.3.0",
     "@eslint/css": "^2.0.1",
     "@eslint/js": "^10.0.1",
-    "@types/bun": "^1.4.5",
+    "@types/bun": "^1.5.0",
     "@types/node": "^24",
     "clsx": "^2.1.1",
     "eslint": "^10.17.0",
     "eslint-plugin-astro": "^3.2.3",
     "eslint-plugin-jsx-a11y": "^6.10.2",
-    "globals": "^17.15.0",
+    "globals": "^17.15.1",
     "husky": "^9.1.7",
-    "lint-staged": "^17.6.3",
-    "playwright-core": "^1.66.0",
+    "lint-staged": "^17.7.1",
+    "playwright-core": "^1.66.1",
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.0.0",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwind-merge": "^3.7.3",
     "typescript": "~6",
-    "typescript-eslint": "^8.76.0",
-    "wrangler": "^4.175.0"
+    "typescript-eslint": "^8.77.0",
+    "wrangler": "^4.177.0"
   }
 }
